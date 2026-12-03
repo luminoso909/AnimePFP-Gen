@@ -26,7 +26,7 @@ from minigen.training.runtime import resolve_device, synchronize
 BENCHMARK = Path("configs/benchmark/anime_faces_v1.json")
 LOCK = Path("configs/benchmark/anime_faces_v1_lock.json")
 APPROVAL = Path("configs/benchmark/anime_faces_v1_approval.json")
-RUBRIC = Path("reports/v2/anime/benchmark_v1_rubric.md")
+RUBRIC = Path("reports/证据/评分规则.md")
 OUTPUT = Path("artifacts/exports/anime-faces-b1/benchmark_v1")
 SEEDS = [2026111401, 2026111402]
 NOISE_SHAPE = (104, 4, 32, 32)

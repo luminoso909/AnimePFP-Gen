@@ -1,43 +1,53 @@
-## **一、MiniGen**
+# MiniGen · 轻量动漫头像生成
 
-MiniGen 是一个文本条件图像生成研究项目。模型从随机初始化开始学习 **Flow Matching** 的速度目标，使用冻结的 SDXL VAE 和 CLIP ViT-B/32 文本塔，在潜空间生成 256×256 RGB 图像。
+给出一组英文标签，在单卡上训练的 MiniGen 可以生成 256 × 256 动漫头像。当生成主干只有约 5,000 万参数时，改变图文交互方式、缩小潜空间分块、加入视觉教师，哪一种更能改善人脸？
 
-| 主干 | 图文交互 | ArtBench 配方参数量 |
-| --- | --- | ---: |
-| B0 · Plain Conditional DiT | 图像自注意力与文本交叉注意力 | 30,359,824 |
-| B1 · Single Stream DiT | 在单流中联合处理图文 token | 30,061,456 |
-| B2 · Hybrid DiT | 前段双流联合注意力，后段合为单流 | 30,061,456 |
+**本阶段已结题。** 默认模型为 B2 50M patch1 Uniform 30k EMA，使用 Euler 40 步、CFG 3。优先关注整张脸的完整度时，也可以看从第一步加入 DINOv2 监督的 REPA 版本。
 
-- **ArtBench 绘画** 在 AutoDL 上完成三架构各 10,000 步训练。固定验证 Flow MSE 依次为 0.7852、0.7698、0.7712，固定描述下的生成主体仍难稳定辨认。[样图对照](reports/v2/p4/B0-B2_训练对比.html)
-- **动漫头像** 完成 B0/B1/B2 的 10k 训练、B1/B2 的六组 30k 对照和 208 题盲评。主基线为 B2 50M patch1 Uniform 30k EMA，采样使用 Euler 40、CFG 3。[评测指南](docs/anime-evaluation.md)
+[结题报告与样图](reports/结题报告.md) · [实验记录](reports/证据/实验记录.md) · [评分规则](reports/证据/评分规则.md) · [学习路线](docs/文档导航.md)
 
-## **二、快速开始**
+![相同标签与初噪下的头像生成对照](reports/配图/repa_pairs.png)
 
-使用 Python 3.12 和 uv。以下命令验证 CPU 环境及评测命令入口。
+每两列比较同一道题，左为默认模型，右为新版 REPA。三行分别展示改善、持平和退步。图中刻意展示了三种情况，实际比例见下表。
+
+## **一、最值得复查的结果**
+
+每行固定标签和初噪，在同一轮匿名 AI 评审内比较。每个模型生成 256 张图。最后一列按原始计数计算可用率之差。
+
+| 实验 | 对照组可用 | 改动后可用 | 变化 |
+| --- | ---: | ---: | ---: |
+| B1 50M，分块从 2×2 缩至 1×1 | 39 / 256 | 83 / 256 | +17.2 个百分点 |
+| B2 50M，同样缩小分块 | 50 / 256 | 88 / 256 | +14.8 个百分点 |
+| B2 50M 小分块，从头加入 DINOv2 REPA | 47 / 256 | 70 / 256 | +9.0 个百分点 |
+
+- **分块影响最大。** 每张图的空间 token 从 256 增至 1,024。两种架构在两个初噪上都改善，计算成本也上升。[四模型对照](reports/证据/实验记录.md#four_50m_30k_results_2026-11-18)
+- **新版 REPA 改善了整体结构。** 47 张从不可用变为可用，24 张反向变化，净增 23 张。虹膜可辨数从 102 降至 100，严格换词成功从 8/48 降至 6/48。[得失与失败例](reports/证据/实验记录.md#b2_p1_repa_zero_2026-12-03)
+- **只比较同轮差值。** 同一批 B2 基线图在两轮分别获得 88 和 47 张可用，体现评分波动。两项增幅不能相加。题库多次用于选型，结论尚缺独立人工复评和多个训练种子的验证。
+
+## **二、实验怎样完成**
+
+1. **数据。** 对动漫头像做质量筛选、方向处理和标签清理，去重后保留 36,547 张。按近重复组划分为 32,892 张训练图和 3,655 张验证图。划分回执（本地）
+2. **模型。** 冻结 SDXL VAE 和 CLIP ViT-B/32 文本塔，缓存潜变量和逐位置文本特征。从头训练预测 Flow 速度的 DiT 主干。B0 用交叉注意力，B1 共享单流，B2 先双流交互再合并。[模型实现](src/minigen/models/)
+3. **对照。** B1、B2 各训练 30M 大分块、50M 大分块、50M 小分块三组，每组 30k 步。另测时间采样、五官加权、CFG 和两代 REPA。[六组配方](configs/training/anime_six_30k/) · 同噪进度图（本地）
+4. **评测。** 80 条常规标签和 24 对单属性换词各用两个初噪，得到 208 道题、每模型 256 张图。先匿名评分并锁分，再揭示模型身份。分别看头像、虹膜、眼色和其他属性能否保持。[评分标准](reports/证据/评分规则.md) · [评测流程](docs/工程/动漫头像评测.md)
+
+## **三、如何阅读和运行**
+
+仓库收录源码、测试、必要配置、课程笔记和结题正文配图。模型权重、数据集、完整题库、逐样本标注、运行回执、离线图册和个人面试材料均未随本版发布。依赖这些输入的实验脚本需要另行准备文件。
+
+| 想做什么 | 从这里开始 |
+| --- | --- |
+| 学习原理 | [课程](docs/learning/课程导航.md) · [论文](docs/papers/README.md) |
+| 阅读实现 | [核心库](src/minigen/) · [实验脚本](scripts/README.md) · [配置](configs/README.md) · [回归测试](tests/) |
+| 查数据、缓存和权重 | [数据目录](data/README.md) · [本地产物](artifacts/README.md) |
+| 查文档、实验与历史依据 | [文档导航](docs/文档导航.md) · [AutoDL 手册](docs/cloud/AutoDL使用手册.md) · [报告导航](reports/README.md) |
+
+工程环境使用 Python 3.12 和 uv。在执行机的仓库根目录运行以下命令，可检查 CPU 环境和命令入口，不会启动训练。
 
 ```bash
-git clone https://github.com/luminoso909/MiniGen.git
-cd MiniGen
 uv sync --locked
 uv run --locked --offline --no-sync minigen doctor --device cpu --json
-uv run --locked --offline --no-sync minigen bench --help
+uv run --locked --offline --no-sync minigen --help
 ```
 
-代码、训练配方和评测协议随仓库维护。原始数据、处理后的图片和清单放在本地 `data/`，权重、缓存及运行结果放在 `artifacts/`。真实 P5 冒烟评测还需要本地 ArtBench 题库和对应的 P4 权重等资产。依赖、题库位置和运行方式见 [P5 Benchmark 指南](reports/v2/benchmark/README.md)。
-
-## **三、训练与评测入口**
-
-| 任务 | 入口 |
-| --- | --- |
-| 数据划分、冻结组件与缓存 | [数据规范](docs/data.md) · [训练配置导航](configs/README.md) |
-| AutoDL 环境准备、训练、恢复与采样 | [云端操作手册](docs/cloud/MiniGen_云端训练与评测完整操作手册.md) |
-| ArtBench 生成、评分与盲审 | [P5 Benchmark 指南](reports/v2/benchmark/README.md) |
-| 头像数据与四组 30k 盲评 | [动漫头像评测指南](docs/anime-evaluation.md) |
-
-`minigen evaluate` 计算固定配对 Flow MSE。生成质量评测使用 `minigen bench` 的采样、评分和盲审流程。
-
-## **四、代码与文档**
-
-- `src/minigen/` 包含模型、训练、采样、数据接口和评测实现。
-- `configs/`、`scripts/` 和 `tests/` 分别维护配方、执行入口和回归测试。
-- [文档导航](docs/README.md) 汇总工程、评测和学习入口。[任务索引](MiniGen项目任务清单与学习路径.md)
+完整测试另需 `uv sync --locked --extra evaluation`。仓库提供代码、配置、统计和精选样图。原始图片、完整题库、缓存、预训练组件和训练权重需另行准备。仅克隆仓库即可阅读结论，无法直接重放全部训练。通用 `minigen evaluate` 输出 Flow 误差，头像质量使用单独的配对评测脚本。

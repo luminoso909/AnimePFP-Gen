@@ -10,7 +10,15 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 from time import perf_counter
 
-from evaluate_anime_four_benchmark import digest, freeze, render, report, reveal, write_new_json
+from evaluate_anime_four_benchmark import (
+    RUBRIC,
+    digest,
+    freeze,
+    render,
+    report,
+    reveal,
+    write_new_json,
+)
 from render_anime_benchmark_blind import RECEIPT_FIELDS, read_json
 from score_anime_scale_benchmark import PRIMARY_THRESHOLDS, SEEDS
 
@@ -19,7 +27,6 @@ from minigen._typing import JsonDict
 ROOT = Path(__file__).resolve().parents[1]
 SCOPE = Path("configs/evaluation/anime_p1_time_repa.json")
 BENCHMARK = Path("configs/benchmark/anime_faces_v1.json")
-RUBRIC = Path("reports/v2/anime/benchmark_v1_rubric.md")
 FAMILY = Path("artifacts/exports/anime-faces-b1")
 BASE_GENERATION = FAMILY / "four_50m_30k_benchmark/generation"
 OUTPUT = FAMILY / "p1_time_repa_benchmark"

@@ -1,0 +1,23 @@
+{
+  "schema": "minigen.anime_faces.b2_p1_repa_zero_scope.v1",
+  "report_title": "B2 patch1 · 从第 0 步加入 REPA 与 Uniform 同噪盲评",
+  "benchmark_sha256": "ebea3b6efbd283c7346181f165668adfc3552fa579dc339b83988a586cf3e113",
+  "rubric_sha256": "b55d37e9a24936928222a673aebd5e261f1c7831c190ea9a05e8be89ce87ae02",
+  "seeds": [2026111401, 2026111402],
+  "final_step": 30000,
+  "candidates": {
+    "uniform": {
+      "receipt": "artifacts/exports/anime-faces-b1/four_50m_30k_benchmark/generation/b2_50m_p1/receipt.json",
+      "receipt_sha256": "4a0b20665fdd804068ec2e821fb643eff0958668e8f55492607679fcadab4578"
+    },
+    "repa_zero": {
+      "run": "artifacts/runs/anime_faces_256/b2_50m_p1_repa_zero_dinov2_l12"
+    }
+  },
+  "baseline_pairs": [["uniform", "repa_zero"]],
+  "thresholds": {"face": 13, "iris": 8},
+  "both_seeds_positive": true,
+  "uniform_milestone_scope_sha256": "c0ecd386edf1d4ab9fcb3c728a1a7945c06fad7671153252b6077eadcdd3925a",
+  "uniform_milestone_manifest": "artifacts/exports/anime-faces-b1/b2_p1_milestones_10k_20k_30k/report_manifest.json",
+  "uniform_milestone_manifest_sha256": "779e295afca35e04f2ca523c07c5013a55e0ae882b68395a6200c75e3258c375"
+}

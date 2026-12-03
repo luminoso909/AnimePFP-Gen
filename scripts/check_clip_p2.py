@@ -256,7 +256,7 @@ def main() -> None:
     manifest = args.root / MANIFEST
     lock = args.root / "configs/models/clip_text.json"
     freeze = json.loads(
-        (args.root / "reports/v2/data/artbench_freeze.json").read_text(encoding="utf-8")
+        (args.root / "configs/legacy/artbench/artbench_freeze.json").read_text(encoding="utf-8")
     )
     with manifest.open("rb") as stream:
         manifest_sha = hashlib.file_digest(stream, "sha256").hexdigest()

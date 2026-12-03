@@ -28,4 +28,4 @@ def pending(
     Raises:
         CoreImplementationRequired: 每次调用均抛出，提示先完成学习任务。
     """
-    raise CoreImplementationRequired(f"{task}: 请先完成 learning/README.md 中的核心学习任务")
+    raise CoreImplementationRequired(f"{task}: 请先完成 docs/learning/课程导航.md 中的核心学习任务")

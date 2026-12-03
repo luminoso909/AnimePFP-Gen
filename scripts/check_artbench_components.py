@@ -33,7 +33,7 @@ def main() -> None:
     clip_lock = ROOT / "configs/models/clip_text.json"
     source = cache_source(
         ROOT / "data/processed/artbench_pd_256/v1",
-        ROOT / "reports/v2/data/artbench_freeze.json",
+        ROOT / "configs/legacy/artbench/artbench_freeze.json",
         vae_lock,
         clip_lock,
         None,
@@ -41,7 +41,7 @@ def main() -> None:
     receipt = run_local_acceptance(
         ROOT,
         source,
-        ROOT / "reports/v2/components/vae_reconstruction_200_summary.json",
+        ROOT / "configs/legacy/artbench/vae_reconstruction_200_summary.json",
         ROOT / "artifacts/evaluations/p2_vae_artbench_200",
         vae_lock,
         clip_lock,

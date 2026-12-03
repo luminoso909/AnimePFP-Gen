@@ -42,7 +42,7 @@ from pathlib import Path
 
 hub, step = sys.argv[1:]
 if step == "dataset":
-    data = json.loads(Path("reports/v2/data/artbench_freeze.json").read_text())
+    data = json.loads(Path("configs/legacy/artbench/artbench_freeze.json").read_text())
     revision = data["source_revision"]
     entries = [
         (f"{hub}/datasets/{data['source_id']}/resolve/{revision}/{row['path']}",
@@ -219,7 +219,7 @@ prepare)
             mv -- "$clipdir/$file" "$archive/$file"
         fi
     done
-    freeze=reports/v2/data/artbench_freeze.json
+    freeze=configs/legacy/artbench/artbench_freeze.json
     expected=$("$cpu" -c 'import json,sys; print(json.load(open(sys.argv[1]))["manifest_sha256"])' "$freeze")
     target=data/processed/artbench_pd_256/v1
     candidate=data/processed/artbench_pd_256/v1.autodl-candidate
@@ -234,7 +234,7 @@ prepare)
     ;;
 verify)
     export HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1
-    bench=reports/v2/benchmark/artbench_v1
+    bench=configs/legacy/artbench/benchmark
     [[ -s $bench/benchmark.json && -s $bench/lock.json ]] ||
         { echo '缺少已冻结的 Benchmark 内容或锁' >&2; exit 2; }
     [[ -s data/processed/artbench_pd_256/v1/manifest.jsonl ]] ||

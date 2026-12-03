@@ -156,5 +156,5 @@ def test_remaining_core_interfaces_never_silently_fall_back() -> None:
         lambda: euler_step(latents, latents, 0.1),
     ]
     for call in calls:
-        with pytest.raises(CoreImplementationRequired, match="learning/README.md"):
+        with pytest.raises(CoreImplementationRequired, match="docs/learning/课程导航.md"):
             call()

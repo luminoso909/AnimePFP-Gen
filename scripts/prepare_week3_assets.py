@@ -75,12 +75,12 @@ def papers() -> None:
             raise ValueError(f"Existing paper hash mismatch: {path.name}")
         PdfReader(path).pages[0].extract_text()
     version = "2212.09748v2"
-    filename = "DiT_Scalable_Diffusion_Models_with_Transformers_2212.09748v2.pdf"
+    title = "Scalable Diffusion Models with Transformers"
+    filename = f"{title}.pdf"
     path = folder / filename
     if not path.exists():
         fetch(f"https://arxiv.org/pdf/{version}", path)
     reader = PdfReader(path)
-    title = "Scalable Diffusion Models with Transformers"
     first = " ".join(reader.pages[0].extract_text().split())
     if title.lower() not in first.lower():
         raise ValueError("DiT PDF title verification failed")

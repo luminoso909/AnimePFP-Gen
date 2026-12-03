@@ -1,6 +1,6 @@
 [
   {
-    "file": "DDPM_Denoising_Diffusion_Probabilistic_Models_2020_v2.pdf",
+    "file": "Denoising Diffusion Probabilistic Models.pdf",
     "title": "Denoising Diffusion Probabilistic Models",
     "authors": [
       "Jonathan Ho",
@@ -19,7 +19,7 @@
     "pdf_parse_verified": true
   },
   {
-    "file": "VAE_Auto_Encoding_Variational_Bayes_1312.6114v11.pdf",
+    "file": "Auto-Encoding Variational Bayes.pdf",
     "title": "Auto-Encoding Variational Bayes",
     "authors": [
       "Diederik P. Kingma",
@@ -37,7 +37,7 @@
     "pdf_parse_verified": true
   },
   {
-    "file": "LDM_High_Resolution_Image_Synthesis_2112.10752v2.pdf",
+    "file": "High-Resolution Image Synthesis with Latent Diffusion Models.pdf",
     "title": "High-Resolution Image Synthesis with Latent Diffusion Models",
     "authors": [
       "Robin Rombach",
@@ -58,7 +58,7 @@
     "pdf_parse_verified": true
   },
   {
-    "file": "DiT_Scalable_Diffusion_Models_with_Transformers_2212.09748v2.pdf",
+    "file": "Scalable Diffusion Models with Transformers.pdf",
     "title": "Scalable Diffusion Models with Transformers",
     "authors": [
       "William Peebles",
@@ -77,7 +77,7 @@
     "pdf_parse_verified": true
   },
   {
-    "file": "DDIM_Denoising_Diffusion_Implicit_Models_2010.02502v4.pdf",
+    "file": "Denoising Diffusion Implicit Models.pdf",
     "title": "Denoising Diffusion Implicit Models",
     "authors": [
       "Jiaming Song",
@@ -97,7 +97,7 @@
     "pdf_parse_verified": true
   },
   {
-    "file": "CFG_Classifier_Free_Diffusion_Guidance_2207.12598v1.pdf",
+    "file": "Classifier-Free Diffusion Guidance.pdf",
     "title": "Classifier-Free Diffusion Guidance",
     "authors": [
       "Jonathan Ho",
@@ -115,7 +115,7 @@
     "pdf_parse_verified": true
   },
   {
-    "file": "CLIP_Learning_Transferable_Visual_Models_2103.00020v1.pdf",
+    "file": "Learning Transferable Visual Models From Natural Language Supervision.pdf",
     "title": "Learning Transferable Visual Models From Natural Language Supervision",
     "authors": [
       "Alec Radford et al."
@@ -132,7 +132,7 @@
     "pdf_parse_verified": true
   },
   {
-    "file": "Flow_Matching_for_Generative_Modeling_2210.02747v2.pdf",
+    "file": "Flow Matching for Generative Modeling.pdf",
     "title": "Flow Matching for Generative Modeling",
     "authors": [
       "Yaron Lipman et al."
@@ -149,7 +149,7 @@
     "pdf_parse_verified": true
   },
   {
-    "file": "REPA_Representation_Alignment_for_Generation_2410.06940v4.pdf",
+    "file": "Representation Alignment for Generation - Training Diffusion Transformers Is Easier Than You Think.pdf",
     "title": "Representation Alignment for Generation: Training Diffusion Transformers Is Easier Than You Think",
     "authors": [
       "Sihyun Yu et al."
@@ -167,7 +167,7 @@
     "first_submitted_year": 2024
   },
   {
-    "file": "RAE_Diffusion_Transformers_with_Representation_Autoencoders_2510.11690v1.pdf",
+    "file": "Diffusion Transformers with Representation Autoencoders.pdf",
     "title": "Diffusion Transformers with Representation Autoencoders",
     "authors": [
       "Boyang Zheng et al."
@@ -184,7 +184,7 @@
     "pdf_parse_verified": true
   },
   {
-    "file": "MeanFlow_Mean_Flows_for_One_step_Generative_Modeling_2505.13447v1.pdf",
+    "file": "Mean Flows for One-step Generative Modeling.pdf",
     "title": "Mean Flows for One-step Generative Modeling",
     "authors": [
       "Zhengyang Geng et al."

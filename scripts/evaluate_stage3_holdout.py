@@ -139,7 +139,7 @@ def main() -> int:
     parser.add_argument("--notebook-reference", action="store_true", required=True)
     args = parser.parse_args()
     configuration = yaml.safe_load((ROOT / "configs/experiments/s3.yaml").read_text())
-    result = json.loads((ROOT / "reports/stage3/results.json").read_text())
+    result = json.loads((ROOT / "configs/legacy/teaching_holdout.json").read_text())
     selection = json.loads((args.run_dir / "selection_frozen.json").read_text())
     configuration_hash = hash_file(ROOT / "configs/experiments/s3.yaml")
     expected_run = ROOT / "artifacts/runs" / configuration["run_id"]

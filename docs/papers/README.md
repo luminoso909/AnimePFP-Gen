@@ -1,12 +1,20 @@
+## **阅读入口**
+
+> 早期阶段报告已从当前目录移除。查阅旧记录可用 `git show 85ee8b3:原路径`，将「原路径」换成以 `reports/` 开头的文件路径。
+
+共 11 篇原文。先读 DDPM、VAE 和 LDM 理解潜空间生成，再读 DiT、CFG、CLIP 和流匹配。若只关心最终实验，建议从 [REPA 原文](Representation%20Alignment%20for%20Generation%20-%20Training%20Diffusion%20Transformers%20Is%20Easier%20Than%20You%20Think.pdf)、[课程导航](../learning/课程导航.md) 和 [最终对照](../../reports/证据/实验记录.md) 入手。DDPM 另有 [第二章笔记](DDPM%20Chapter%202%20Notes.md)。
+
+PDF 以英文原题命名，标题中的冒号在文件名里写作短横线。固定版本、作者、校验值和来源见 [清单](manifest.json)。下方阅读卡按各阶段编写时的任务顺序排列。
+
 ## **一、S1 两周核心论文**
 
 固定版本核验与下载日期：2026-10-24。原文为第三方论文，保留作者与 arXiv 来源，不标作项目原创。文件大小、SHA-256、页数、作者和固定版本见 [manifest.json](manifest.json)；三个 PDF 已逐页解析，身份按首页标题核对。
 
 | 阅读层次 | 本地论文 | 原始来源与版本 | 读哪里 |
 | --- | --- | --- | --- |
-| 第一周主读，第二周复习 | [DDPM](DDPM_Denoising_Diffusion_Probabilistic_Models_2020_v2.pdf)，25 页 | [Ho 等，2020，2006.11239v2](https://arxiv.org/abs/2006.11239v2) | 第 2–3 节，算法 1/2；附录推导按需回看 |
-| 第二周主读 | [Auto-Encoding Variational Bayes](VAE_Auto_Encoding_Variational_Bayes_1312.6114v11.pdf)，14 页 | [Kingma、Welling，2013，1312.6114v11](https://arxiv.org/abs/1312.6114v11) | 第 2–3 节、附录 B/C；v11 为 2022 年修订版本，不能把修订年份当首次提出年份 |
-| 第二周桥梁选读 | [Latent Diffusion Models](LDM_High_Resolution_Image_Synthesis_2112.10752v2.pdf)，45 页 | [Rombach 等，CVPR 2022，2112.10752v2](https://arxiv.org/abs/2112.10752v2) | 图 1、第 3.1–3.2 节、第 4.1 节；本周不要求读完附录或复现 |
+| 第一周主读，第二周复习 | [DDPM](Denoising%20Diffusion%20Probabilistic%20Models.pdf)，25 页 | [Ho 等，2020，2006.11239v2](https://arxiv.org/abs/2006.11239v2) | 第 2–3 节，算法 1/2；附录推导按需回看 |
+| 第二周主读 | [Auto-Encoding Variational Bayes](Auto-Encoding%20Variational%20Bayes.pdf)，14 页 | [Kingma、Welling，2013，1312.6114v11](https://arxiv.org/abs/1312.6114v11) | 第 2–3 节、附录 B/C；v11 为 2022 年修订版本，不能把修订年份当首次提出年份 |
+| 第二周桥梁选读 | [Latent Diffusion Models](High-Resolution%20Image%20Synthesis%20with%20Latent%20Diffusion%20Models.pdf)，45 页 | [Rombach 等，CVPR 2022，2112.10752v2](https://arxiv.org/abs/2112.10752v2) | 图 1、第 3.1–3.2 节、第 4.1 节；本周不要求读完附录或复现 |
 
 ## **二、边读边做：三张阅读卡**
 
@@ -14,13 +22,13 @@
 
 问题：怎样学习多步生成过程。关键连接：固定前向链、可计算后验、噪声参数化和变分训练。你需要把公式对应到加噪、预测噪声和反向一步，解释为什么训练可以随机抽一个时间而不展开整条链。
 
-证据入口：[第一周 Notebook](../learning/S1_第1周_DDPM原理与MNIST实验.ipynb) 与 [第一周实验](../../reports/stage1/week1.md)。局限：论文的大规模结果与本项目 MNIST 短训不同；DDPM 简化 MSE 不能与 VAE 重建 BCE 比原始数值。
+证据入口：[第一周 Notebook](../learning/S1_第1周_DDPM原理与MNIST实验.ipynb) 与 第一周实验（`reports/stage1/week1.md`）。局限：论文的大规模结果与本项目 MNIST 短训不同；DDPM 简化 MSE 不能与 VAE 重建 BCE 比原始数值。
 
 ### **2. VAE：近似后验与可微采样为什么一起出现**
 
 问题：潜变量积分与后验难算。关键改动：使用可训练近似后验，把采样改写为独立噪声上的确定变换。你需要独立推导 ELBO 与高斯 KL，分清损失里的先验 KL 和下界差距里的真实后验 KL。
 
-证据入口：[第二周 Notebook](../learning/S1_第2周_VAE原理与潜空间实验.ipynb) 与 [个人核心任务](../../learning/L02_VAE核心任务.md)。局限：灰度 BCE 是本项目的代理目标，低重建误差不证明先验采样质量。
+证据入口：[第二周 Notebook](../learning/S1_第2周_VAE原理与潜空间实验.ipynb) 与 [个人核心练习](../learning/课程导航.md)。局限：灰度 BCE 是本项目的代理目标，低重建误差不证明先验采样质量。
 
 ### **3. LDM：压缩为什么既省计算，也可能丢能力**
 
@@ -30,7 +38,7 @@
 
 ## **三、第三周主读：DiT 与潜空间桥梁**
 
-2026-10-28 复核前面三篇论文哈希，复用已有文件；新增 [DiT 固定 v2 PDF](DiT_Scalable_Diffusion_Models_with_Transformers_2212.09748v2.pdf)，25 页，首次提交于 2022 年、v2 修订于 2023 年。全部 PDF 经逐页解析、首页身份、字节数和 SHA-256 核验；第三方论文不标为项目原创。
+2026-10-28 复核前面三篇论文哈希，复用已有文件；新增 [DiT 固定 v2 PDF](Scalable%20Diffusion%20Models%20with%20Transformers.pdf)，25 页，首次提交于 2022 年、v2 修订于 2023 年。全部 PDF 经逐页解析、首页身份、字节数和 SHA-256 核验；第三方论文不标为项目原创。
 
 | 论文与层次 | 带着什么问题读 | 对应实现 |
 | --- | --- | --- |
@@ -47,7 +55,7 @@ DiT 阅读卡：问题是能否让 Transformer 成为可扩展的扩散主干；
 
 2026-10-30 核验：前面四篇固定版本 PDF 全部匹配原有 SHA-256、字节数与页数，逐页文本解析和首页标题核对通过，直接复用。第一周需要的 DDPM 已在本目录，不重复下载；`ddpm/` 中的个人阅读笔记保持原样。
 
-本周新增 [DDIM 固定 v4 PDF](DDIM_Denoising_Diffusion_Implicit_Models_2010.02502v4.pdf)，22 页、10,857,218 字节。[arXiv 固定版本](https://arxiv.org/abs/2010.02502v4) 首次提交于 2020 年，发表于 ICLR 2021，v4 修订于 2022-10-05；三种年份不混用。下载记录和核验结果见 [第四周论文记录](../../reports/stage2/week4_papers.json)。新 PDF 全页文本解析，另实际渲染抽查首页与第 5 页采样公式，未声称逐页视觉检查。
+本周新增 [DDIM 固定 v4 PDF](Denoising%20Diffusion%20Implicit%20Models.pdf)，22 页、10,857,218 字节。[arXiv 固定版本](https://arxiv.org/abs/2010.02502v4) 首次提交于 2020 年，发表于 ICLR 2021，v4 修订于 2022-10-05；三种年份不混用。下载记录和核验结果见 第四周论文记录（`reports/stage2/week4_papers.json`）。新 PDF 全页文本解析，另实际渲染抽查首页与第 5 页采样公式，未声称逐页视觉检查。
 
 ### **1. 阅读顺序、问题与代码映射**
 
@@ -81,15 +89,15 @@ DiT 阅读卡：问题是能否让 Transformer 成为可扩展的扩散主干；
 
 | 优先级 | 论文 | 读哪里、回答什么 | 对应项目 |
 | --- | --- | --- | --- |
-| 必读 | [CFG v1](CFG_Classifier_Free_Diffusion_Guidance_2207.12598v1.pdf) | 条件/无条件联合训练、组合式和算法；为什么本项目 scale=1 对应论文 w=0？ | S3 Notebook `cfg_reference`、L04、采样分支计数 |
-| 定点读 | [CLIP v1](CLIP_Learning_Transferable_Visual_Models_2103.00020v1.pdf) | 第 2 节与训练图；对比学习优化什么，为何 pooled 相似度不等于属性真值？ | FrozenTextEncoder、token/mask、77 长度约定 |
-| 必读预研 | [Flow Matching v2](Flow_Matching_for_Generative_Modeling_2210.02747v2.pdf) | 条件路径与边际场、条件回归目标、Gaussian 路径；独立端点线性插值为何不是求解全局 OT？ | S3 `flow_reference` 二维例子；S4 图像目标尚待做 |
-| 一页卡 | [REPA v4](REPA_Representation_Alignment_for_Generation_2410.06940v4.pdf) | 方法、表示分析与生成消融；教师监督哪一层，何时可能忽略图标细节？ | [研究卡](../../reports/research/s3_research_cards.md) |
-| 一页卡 | [RAE v1](RAE_Diffusion_Transformers_with_Representation_Autoencoders_2510.11690v1.pdf) | 第 3–4 节、表 1/2；为什么高维表示不能直接沿用 VAE 配方？ | 表示瓶颈扩展入口，本期不替换 |
-| 一页卡 | [MeanFlow v1](MeanFlow_Mean_Flows_for_One_step_Generative_Modeling_2505.13447v1.pdf) | 平均速度定义、与瞬时速度的关系、训练算法；为何 Euler 一步不等于 MeanFlow？ | 少步生成扩展入口，本期不训练 |
+| 必读 | [CFG v1](Classifier-Free%20Diffusion%20Guidance.pdf) | 条件/无条件联合训练、组合式和算法；为什么本项目 scale=1 对应论文 w=0？ | S3 Notebook `cfg_reference`、L04、采样分支计数 |
+| 定点读 | [CLIP v1](Learning%20Transferable%20Visual%20Models%20From%20Natural%20Language%20Supervision.pdf) | 第 2 节与训练图；对比学习优化什么，为何 pooled 相似度不等于属性真值？ | FrozenTextEncoder、token/mask、77 长度约定 |
+| 必读预研 | [Flow Matching v2](Flow%20Matching%20for%20Generative%20Modeling.pdf) | 条件路径与边际场、条件回归目标、Gaussian 路径；独立端点线性插值为何不是求解全局 OT？ | S3 `flow_reference` 二维例子；S4 图像目标尚待做 |
+| 一页卡 | [REPA v4](Representation%20Alignment%20for%20Generation%20-%20Training%20Diffusion%20Transformers%20Is%20Easier%20Than%20You%20Think.pdf) | 方法、表示分析与生成消融；教师监督哪一层，何时可能忽略图标细节？ | 研究卡（`reports/research/s3_research_cards.md`） |
+| 一页卡 | [RAE v1](Diffusion%20Transformers%20with%20Representation%20Autoencoders.pdf) | 第 3–4 节、表 1/2；为什么高维表示不能直接沿用 VAE 配方？ | 表示瓶颈扩展入口，本期不替换 |
+| 一页卡 | [MeanFlow v1](Mean%20Flows%20for%20One-step%20Generative%20Modeling.pdf) | 平均速度定义、与瞬时速度的关系、训练算法；为何 Euler 一步不等于 MeanFlow？ | 少步生成扩展入口，本期不训练 |
 
 复习顺序：DDPM 的噪声参数化 → LDM 第 3.3 节条件注入 → DiT 时间/门控 → CFG → DDIM 跨步更新 → Flow 二维。论文中的实验数字不写成本项目实测；Notebook 的两种子短训与高斯玩具结果各自保留范围。
 
 ## **六、v2 阅读与源码入口**
 
-S4-01 优先读已有的 [Flow Matching 固定版](Flow_Matching_for_Generative_Modeling_2210.02747v2.pdf)，结合 [v2 学习目录](../MiniGen2学习目录.md) 中的 ODE、Euler/Heun 与 NFE 练习。后续 Plain、Single-Stream、Hybrid 和计算预算对照的候选论文及源码见 [v2 重构规划第 13 章](../MiniGen2重构规划.md)。这些入口随对应任务核验与锁定。
+S4-01 优先读已有的 [Flow Matching 固定版](Flow%20Matching%20for%20Generative%20Modeling.pdf)，结合 [v2 学习目录](../learning/课程导航.md) 中的 ODE、Euler/Heun 与 NFE 练习。后续 Plain、Single-Stream、Hybrid 和计算预算对照的候选论文及源码见 [设计沿革](../工程/设计沿革.md)。

@@ -16,8 +16,8 @@
       "configs/models/clip_text.json": "f3075c34e5cbb575fcfa75b46220d036ac89cd7310a650ace9d57b5130aeca88",
       "configs/models/evaluation.json": "1b253bbb9b6287e832a892ee83f20df24a4c841361d4a68fbd99eb92df291af8",
       "configs/benchmark/sampling_matrix.json": "e0966b9c2d9bce0c273ff02e19be336b10e6b23514f16192a0a0b0096c1120fb",
-      "reports/v2/data/artbench_freeze.json": "ebeb5748a79455c8bc625d0397571f8271907d6fb574349a53c4c239b4196eaf",
-      "reports/v2/components/artbench_cache_formal.json": "4c717c4ba5a672246ebb9c3b2cbd3b08e2a0b336e2b28830e009941a230fe9ab"
+      "configs/legacy/artbench/artbench_freeze.json": "ebeb5748a79455c8bc625d0397571f8271907d6fb574349a53c4c239b4196eaf",
+      "configs/legacy/artbench/artbench_cache_formal.json": "4c717c4ba5a672246ebb9c3b2cbd3b08e2a0b336e2b28830e009941a230fe9ab"
     },
     "manifest_sha256": "0b95e7b783b2b62d6e2ff58646a95d173607a61b4184c6e250db7dfa1303cc0a",
     "cache_index_sha256": "d065449f4d17c8f307325b8842cd687b611b52065ada43988c28cfe26a960d00",
@@ -190,7 +190,7 @@
     "selection_rule": "validation only, human content quality and calibrated condition adherence first; lowest measured compute among adequate candidates; no test-driven selection"
   },
   "benchmark": {
-    "path": "reports/v2/benchmark/artbench_v1",
+    "path": "configs/legacy/artbench/benchmark",
     "candidate_sha256": "ff18ef2f5538538cf54411d4d4934e135bdd712c53d62247512825aaea4c62e5",
     "human_approval": "pending",
     "formal_prompt_counts": {
@@ -210,7 +210,7 @@
     ],
     "distribution_reference_records": 2000,
     "unique_distribution_files": 1999,
-    "blocking_review": "reports/v2/benchmark/MiniGen_Benchmark_最终审核包.md"
+    "historical_blocking_review": "944ecae:reports/v2/benchmark/MiniGen_Benchmark_最终审核包.md"
   },
   "metrics": {
     "kid": {
@@ -276,8 +276,8 @@
     "configs": "artifacts/cloud/configs/",
     "runs": "artifacts/runs/cloud/",
     "evaluations": "artifacts/evaluations/cloud/",
-    "receipts": "reports/v2/experiments/",
-    "formal_results": "reports/v2/final/"
+    "receipts": "artifacts/legacy/experiments/",
+    "formal_results": "artifacts/legacy/results/"
   },
   "gates": {
     "benchmark_semantics_resolved_and_user_approved": false,

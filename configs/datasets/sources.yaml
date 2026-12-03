@@ -45,7 +45,7 @@ sources:
     download_enabled: false
     dataset_id: synthetic_icons_week3_v1
     manifest: data/manifests/synthetic_icons_week3_v1.jsonl
-    quality_report: reports/stage2/week3_results.json
+    historical_quality_report: "944ecae:reports/stage2/week3_results.json"
   openmoji_subset:
     status: planned
     upstream: https://github.com/hfg-gmuend/openmoji
@@ -78,6 +78,6 @@ sources:
     caption_field: caption
     caption_origin: Florence-2-large DETAILED_CAPTION as reported by publisher
     metadata_fields: [caption_jp, artist, url]
-    quality_report: reports/v2/data/artbench_audit.md
-    freeze_receipt: reports/v2/data/artbench_freeze.json
+    historical_quality_report: "944ecae:reports/v2/data/artbench_audit.md"
+    freeze_receipt: configs/legacy/artbench/artbench_freeze.json
     manifest: data/processed/artbench_pd_256/v1/manifest.jsonl

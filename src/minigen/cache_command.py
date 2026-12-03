@@ -42,7 +42,9 @@ def main(
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--root", type=Path, default=root)
     parser.add_argument("--data-root", type=Path, default=Path("data/processed/artbench_pd_256/v1"))
-    parser.add_argument("--freeze", type=Path, default=Path("reports/v2/data/artbench_freeze.json"))
+    parser.add_argument(
+        "--freeze", type=Path, default=Path("configs/legacy/artbench/artbench_freeze.json")
+    )
     parser.add_argument("--output", type=Path, required=True)
     mode = parser.add_mutually_exclusive_group(required=True)
     mode.add_argument("--pilot-rows", type=int, help="每个划分最多缓存的样本数")

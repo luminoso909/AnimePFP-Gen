@@ -96,9 +96,9 @@ sampling:
 
 outputs:
   run_dir: artifacts/runs/s2_week4
-  results: reports/stage2/week4_results.json
-  report: reports/stage2/week4.md
-  figures: reports/stage2/figures/week4
+  results: artifacts/runs/s2_week4/week4_results.json
+  report: artifacts/runs/s2_week4/week4.md
+  figures: artifacts/runs/s2_week4/figures/week4
   html: artifacts/runs/s2_week4/learning_preview.html
 
 git:

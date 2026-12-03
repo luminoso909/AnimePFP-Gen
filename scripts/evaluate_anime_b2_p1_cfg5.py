@@ -3,14 +3,22 @@
 import argparse
 from pathlib import Path
 
-from evaluate_anime_four_benchmark import BENCHMARK, ROOT, digest, freeze, render, report, reveal
+from evaluate_anime_four_benchmark import (
+    BENCHMARK,
+    ROOT,
+    RUBRIC,
+    digest,
+    freeze,
+    render,
+    report,
+    reveal,
+)
 from render_anime_benchmark_blind import RECEIPT_FIELDS, read_json
 from score_anime_scale_benchmark import PRIMARY_THRESHOLDS, SEEDS
 
 from minigen._typing import JsonDict
 
 SCOPE = Path("configs/evaluation/anime_b2_p1_cfg5.json")
-RUBRIC = Path("reports/v2/anime/benchmark_v1_rubric.md")
 OUTPUT = Path("artifacts/exports/anime-faces-b1/b2_p1_cfg5_benchmark")
 VARIANTS = ("uniform", "mid60", "repa")
 COMMON_FIELDS = (

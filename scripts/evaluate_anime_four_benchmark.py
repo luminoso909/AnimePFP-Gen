@@ -46,6 +46,8 @@ ROOT = Path(__file__).resolve().parents[1]
 OUTPUT = Path("artifacts/exports/anime-faces-b1/four_50m_30k_benchmark")
 SCOPE = Path("configs/benchmark/anime_faces_v1_four_50m_30k.json")
 BENCHMARK = Path("configs/benchmark/anime_faces_v1.json")
+# 范围文件的字节已写入历史回执，迁移后只改读取位置，仍用原摘要核对规则。
+RUBRIC = Path("reports/证据/评分规则.md")
 ARMS = ("b1_50m_p2", "b2_50m_p2", "b1_50m_p1", "b2_50m_p1")
 COLUMNS = ("alpha", "beta", "gamma", "delta")
 COLUMN_PAIRS = tuple(itertools.combinations(COLUMNS, 2))
@@ -127,7 +129,7 @@ def read_inputs(
         scope["schema"] != "minigen.anime_faces.four_50m_30k_scope.v1"
         or set(scope["candidates"]) != set(ARMS)
         or scope["benchmark_sha256"] != digest(root / BENCHMARK)
-        or scope["rubric_sha256"] != digest(root / scope["rubric"])
+        or scope["rubric_sha256"] != digest(root / RUBRIC)
         or benchmark["seeds"] != list(SEEDS)
         or scope["seeds"] != list(SEEDS)
         or scope["sampling"] != benchmark["sampling"]
@@ -448,7 +450,7 @@ def validate_scores(
         or not scores.get("reviewer", "").strip()
         or scores.get("review_id") != deck["review_id"]
         or set(scores.get("items", {})) != {card["id"] for card in deck["items"]}
-        or columns not in (COLUMNS, ABLATION_COLUMNS, CFG_COLUMNS)
+        or columns not in (COLUMNS[:2], COLUMNS, ABLATION_COLUMNS, CFG_COLUMNS)
         or len(deck["items"]) != 208
     ):
         raise ValueError("Scores must name a reviewer and cover this exact anonymous deck")

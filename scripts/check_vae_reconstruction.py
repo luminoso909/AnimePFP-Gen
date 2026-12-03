@@ -14,9 +14,9 @@ from minigen.evaluation.reconstruction_review import score_reconstructions
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA_ROOT = ROOT / "data/processed/artbench_pd_256/v1"
-DATA_LOCK = ROOT / "reports/v2/data/artbench_freeze.json"
+DATA_LOCK = ROOT / "configs/legacy/artbench/artbench_freeze.json"
 VAE_LOCK = ROOT / "configs/models/sdxl_vae.json"
-LPIPS_LOCK = ROOT / "reports/v2/components/p2_assets.json"
+LPIPS_LOCK = ROOT / "configs/legacy/artbench/p2_assets.json"
 
 
 def _reconstruct(

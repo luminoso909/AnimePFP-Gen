@@ -131,7 +131,7 @@ def mock_benchmark(
     project = Path(__file__).resolve().parents[1]
     root = tmp_path / "mock_project"
     scope = json.loads((project / bench.SCOPE).read_text())
-    rubric = Path(scope["rubric"])
+    rubric = bench.RUBRIC
     (root / rubric).parent.mkdir(parents=True, exist_ok=True)
     shutil.copyfile(project / rubric, root / rubric)
     benchmark = synthetic_benchmark(scope["sampling"])

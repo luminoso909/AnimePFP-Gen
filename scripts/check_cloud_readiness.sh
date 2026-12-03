@@ -57,7 +57,7 @@ root=$(git rev-parse --show-toplevel)
 script_sha=$(file_sha256 "${BASH_SOURCE[0]}")
 cd "$root"
 [[ $(git rev-parse HEAD) == "$expected" ]] || fail 'HEAD 不等于目标提交'
-locked=(src configs reports/v2/components reports/v2/data reports/v2/p4 reports/v2/benchmark/artbench_v1)
+locked=(src configs)
 [[ -z $(git status --porcelain --untracked-files=no -- "${locked[@]}" scripts pyproject.toml uv.lock .python-version) ]] ||
     fail '源码、脚本、配置或冻结回执存在已跟踪的本地改动'
 [[ -z $(git ls-files --others --exclude-standard -- "${locked[@]}") ]] ||
@@ -98,7 +98,7 @@ need() {
     fail "同一批次缺少已通过的 $1 回执"
 }
 pilot_config="configs/training/p4_${model}_cuda_pilot.json"
-bench=reports/v2/benchmark/artbench_v1
+bench=configs/legacy/artbench/benchmark
 
 execute_step() {
 printf 'UTC=%s\ncommit=%s\nscript_sha256=%s\nstep=%s\nmodel=%s\nCUDA_VISIBLE_DEVICES=%s\n' \
@@ -157,9 +157,9 @@ print("Verified image hashes:", len(rows))
 PY
     save_json "$receipt/cache.json" "${run[@]}" minigen cache \
         --output artifacts/cache/artbench_pd_256/v1_formal --verify-only \
-        --approval reports/v2/components/vae_user_approval.json \
-        --evidence reports/v2/components/vae_reconstruction_200_summary.json \
-        --local-acceptance reports/v2/components/artbench_local_fp32_20.json
+        --approval configs/legacy/artbench/vae_user_approval.json \
+        --evidence configs/legacy/artbench/vae_reconstruction_200_summary.json \
+        --local-acceptance configs/legacy/artbench/artbench_local_fp32_20.json
     "${run[@]}" python - "$receipt/cache.json" <<'PY'
 import json
 import sys
@@ -208,7 +208,7 @@ import sys
 from pathlib import Path
 
 checkpoint, model = sys.argv[1:]
-expected = json.loads(Path(f"reports/v2/p4/{model}_samples.json").read_text())["checkpoint_sha256"]
+expected = json.loads(Path("configs/legacy/artbench/pilot_checkpoints.json").read_text())[model]
 with Path(checkpoint).open("rb") as handle:
     actual = hashlib.file_digest(handle, "sha256").hexdigest()
 print("P4 checkpoint SHA-256:", actual)
@@ -363,7 +363,7 @@ import hashlib
 import json
 from pathlib import Path
 
-assets = json.loads(Path("reports/v2/components/p2_assets.json").read_text())["lpips_alex"]
+assets = json.loads(Path("configs/legacy/artbench/p2_assets.json").read_text())["lpips_alex"]
 for key in ("backbone", "calibration"):
     record = assets[key]
     with Path(record["path"]).open("rb") as handle:

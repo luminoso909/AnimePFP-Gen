@@ -33,6 +33,8 @@ from minigen.training.runtime import resolve_device
 
 SCALE_ARMS = ("b1_50m_20k", "b2_50m_20k")
 SCOPE = Path("configs/benchmark/anime_faces_v1_scale_50m.json")
+# 保留已锁定的范围文件及其摘要，按迁移后的路径读取原始计划字节。
+PLAN = Path("configs/legacy/anime_scale_plan.txt")
 BASELINE_RECEIPT = Path(
     "artifacts/exports/anime-faces-b1/uniform_continuation_20000/generation/uniform20k/receipt.json"
 )
@@ -65,7 +67,7 @@ def read_scale_scope(
     if (
         scope["schema"] != "minigen.anime_faces.scale_50m_scope.v1"
         or set(scope["candidates"]) != set(SCALE_ARMS)
-        or hash_file(root / scope["plan"]) != scope["plan_sha256"]
+        or hash_file(root / PLAN) != scope["plan_sha256"]
         or baseline_sha256 != scope["baseline"]["receipt_sha256"]
         or baseline["schema"] != "minigen.anime_faces.benchmark_generation.v1"
         or baseline["status"] != "completed"

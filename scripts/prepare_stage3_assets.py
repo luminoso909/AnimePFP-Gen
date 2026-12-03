@@ -18,7 +18,6 @@ UPSTREAM_HASH = "a63082132ba4f97a80bea76823f544493bffa8082296d62d71581a4feff1576
 PAPERS = [
     (
         "2207.12598v1",
-        "CFG_Classifier_Free_Diffusion_Guidance",
         "Classifier-Free Diffusion Guidance",
         ["Jonathan Ho", "Tim Salimans"],
         2022,
@@ -26,7 +25,6 @@ PAPERS = [
     ),
     (
         "2103.00020v1",
-        "CLIP_Learning_Transferable_Visual_Models",
         "Learning Transferable Visual Models From Natural Language Supervision",
         ["Alec Radford et al."],
         2021,
@@ -34,7 +32,6 @@ PAPERS = [
     ),
     (
         "2210.02747v2",
-        "Flow_Matching_for_Generative_Modeling",
         "Flow Matching for Generative Modeling",
         ["Yaron Lipman et al."],
         2023,
@@ -42,7 +39,6 @@ PAPERS = [
     ),
     (
         "2410.06940v4",
-        "REPA_Representation_Alignment_for_Generation",
         "Representation Alignment for Generation: "
         "Training Diffusion Transformers Is Easier Than You Think",
         ["Sihyun Yu et al."],
@@ -51,7 +47,6 @@ PAPERS = [
     ),
     (
         "2510.11690v1",
-        "RAE_Diffusion_Transformers_with_Representation_Autoencoders",
         "Diffusion Transformers with Representation Autoencoders",
         ["Boyang Zheng et al."],
         2025,
@@ -59,7 +54,6 @@ PAPERS = [
     ),
     (
         "2505.13447v1",
-        "MeanFlow_Mean_Flows_for_One_step_Generative_Modeling",
         "Mean Flows for One-step Generative Modeling",
         ["Zhengyang Geng et al."],
         2025,
@@ -148,8 +142,8 @@ def papers() -> None:
             fetch(record["download_url"], path)
         if sha256(path) != record["sha256"]:
             raise ValueError(f"Frozen paper hash mismatch: {path.name}")
-    for version, stem, title, authors, year, role in PAPERS:
-        path = folder / f"{stem}_{version}.pdf"
+    for version, title, authors, year, role in PAPERS:
+        path = folder / (title.replace(": ", " - ") + ".pdf")
         if not path.exists():
             fetch(f"https://arxiv.org/pdf/{version}", path)
         reader = PdfReader(path)
@@ -173,7 +167,8 @@ def papers() -> None:
             "pages": len(reader.pages),
             "pdf_parse_verified": True,
         }
-        records = [r for r in records if r["version"] != version] + [record]
+        previous = next((r for r in records if r["version"] == version), {})
+        records = [r for r in records if r["version"] != version] + [previous | record]
         print(json.dumps(record, ensure_ascii=False), flush=True)
     manifest.write_text(json.dumps(records, ensure_ascii=False, indent=2) + "\n")
 

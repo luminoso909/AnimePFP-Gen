@@ -8,7 +8,7 @@ import sys
 from pathlib import Path
 from time import perf_counter
 
-DEFAULT_BENCHMARK = Path("reports/v2/benchmark/artbench_v1/benchmark.json")
+DEFAULT_BENCHMARK = Path("configs/legacy/artbench/benchmark/benchmark.json")
 
 
 def run_smoke(

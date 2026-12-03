@@ -27,7 +27,7 @@ secrets*.json
 # Local datasets, including processed images and manifests
 /data/*
 !/data/README.md
-/reports/v2/benchmark/artbench_v1/benchmark.json
+/configs/legacy/artbench/benchmark/benchmark.json
 /configs/benchmark/anime_faces_v1.json
 /configs/benchmark/anime_faces_v1_exclusions.json
 /configs/evaluation/anime_b1_time_eyes.json
@@ -58,3 +58,11 @@ secrets*.json
 *.tar.gz
 *.tgz
 *.7z
+
+# Local evaluation inputs, run receipts and offline exports
+/configs/legacy/
+/configs/evaluation/anime_repa_teacher_probe_v2_*.json
+/reports/**/*.json
+/reports/**/*.jsonl
+/reports/*.html
+/reports/面试手册.md

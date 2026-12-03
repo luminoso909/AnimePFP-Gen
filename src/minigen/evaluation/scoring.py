@@ -121,7 +121,7 @@ def _lpips_pairs(
     Results:
         dict: 均值、逐对距离及覆盖情况；未声明条件遵循已经成立。
     """
-    model = LPIPSAlex.load(root, root / "reports/v2/components/p2_assets.json").to(device)
+    model = LPIPSAlex.load(root, root / "configs/legacy/artbench/p2_assets.json").to(device)
     grouped: dict[str, list[dict[str, Any]]] = {}
     for row in records:
         grouped.setdefault(row["prompt_id"], []).append(row)
