@@ -66,3 +66,6 @@ secrets*.json
 /reports/**/*.jsonl
 /reports/*.html
 /reports/面试手册.md
+
+# Lightweight public report reads the curated figures from the repository.
+!/reports/结题报告.html

@@ -8,6 +8,7 @@
 | 主实验 | [六组训练](train_anime_six.py) · [训练汇总](report_anime_six_training.py) | 同一划分和日程，按架构、规模和分块分开记录 |
 | 固定题库 | [生成](generate_anime_four_benchmark.py) · [四模型评审](evaluate_anime_four_benchmark.py) | 核对题库、初噪、EMA 和采样配置，匿名评分锁定后再解盲 |
 | 消融 | [时间与末段对齐](evaluate_anime_p1_time_repa.py) · [引导强度](evaluate_anime_b2_p1_cfg5.py) | 记录对照组、起始步数和评分轮次 |
+| 本地采样补充 | [Mac MPS 入口](sample_anime_repa_grid.py) · [采样结果](../reports/结题报告.md) | 两种积分器和四档 CFG；使用 --archive 指定另行备好的实验归档。初次重建初噪需 clang++ 和 Rosetta。 |
 | 新版 REPA | [教师探针](probe_anime_repa_teachers_v2.py) · [教师缓存](cache_anime_repa_dinov2.py) · [训练](train_anime_b2_p1_repa_zero.py) · [配对评审](evaluate_anime_b2_p1_repa_zero.py) | DINOv2 第 12 层、从第一步监督、权重 0.10。部署只需生成主干与原有冻结组件 |
 
 `run_*_autodl.sh` 是对应实验的云端调度脚本。部分脚本依赖原机目录、环境和历史产物，另有监视、导出和关机工具。阅读报告无需执行。启动前检查脚本模式、资源、输出位置和实例操作。

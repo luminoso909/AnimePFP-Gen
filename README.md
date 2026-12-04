@@ -4,7 +4,7 @@
 
 **本阶段已结题。** 默认模型为 B2 50M patch1 Uniform 30k EMA，使用 Euler 40 步、CFG 3。优先关注整张脸的完整度时，也可以看从第一步加入 DINOv2 监督的 REPA 版本。
 
-[结题报告与样图](reports/结题报告.md) · [实验记录](reports/证据/实验记录.md) · [评分规则](reports/证据/评分规则.md) · [学习路线](docs/文档导航.md)
+[结题报告与样图](reports/结题报告.md) · [HTML 阅读版](reports/结题报告.html) · [实验记录](reports/证据/实验记录.md) · [评分规则](reports/证据/评分规则.md) · [学习路线](docs/文档导航.md)
 
 ![相同标签与初噪下的头像生成对照](reports/配图/repa_pairs.png)
 
