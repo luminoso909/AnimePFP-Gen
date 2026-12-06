@@ -87,6 +87,8 @@ class FrozenVAE:
         root: str | Path,
         lock_path: str | Path,
         device: str = "cpu",
+        *,
+        local_dir: Path | None = None,
     ) -> "FrozenVAE":
         """校验固定文件哈希并从本地 Safetensors 加载冻结 VAE。
 
@@ -94,6 +96,7 @@ class FrozenVAE:
             root: 项目根目录，用于解析身份中的 local_path。
             lock_path: 固定模型身份 JSON 的路径。
             device: 模型目标设备，默认 CPU。
+            local_dir: root 内实际存放 VAE 文件的目录，省略时按锁中的路径加载。
 
         Raises:
             ValueError: 模型身份、文件、权重集合或配置不符；ImportError: 缺少 latent 可选依赖。
@@ -105,7 +108,7 @@ class FrozenVAE:
         identity = json.loads(Path(lock_path).read_text(encoding="utf-8"))
         root = Path(root).resolve()
         relative = Path(identity["local_path"])
-        directory = (root / relative).resolve()
+        directory = (root / (local_dir if local_dir is not None else relative)).resolve()
         files = identity["files"]
         if (
             identity.get("repo_id") != "madebyollin/sdxl-vae-fp16-fix"

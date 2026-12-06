@@ -1,0 +1,664 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#F7F7F5">
+<title>MiniGen · 动漫头像生成</title>
+<style>
+:root{
+  --bg:#F7F7F5; --surface:#FFFFFF; --surface-2:#FAFAF8;
+  --ink:#14161A; --ink-2:#333A44; --sub:#5C6470; --muted:#8A919C;
+  --line:#E6E8EB; --line-2:#EFF0F2; --line-strong:#D6D9DE;
+  --accent:#1F6F5C; --accent-hover:#185A4A; --accent-soft:#E9F1EE; --accent-line:#C4DCD4;
+  --warn:#8A5A12; --warn-bg:#FDF6E8; --warn-line:#EEDFB9;
+  --err:#8E2B1E; --err-bg:#FDF1EE; --err-line:#EFCFC7;
+  --radius:14px; --max:1180px;
+  --pad:clamp(18px,4vw,44px); --pad-x:clamp(16px,2vw,24px);
+  --shadow:0 1px 2px rgba(20,22,26,.04),0 14px 34px -20px rgba(20,22,26,.22);
+  --sans:-apple-system,BlinkMacSystemFont,"SF Pro Text","PingFang SC","Helvetica Neue","Microsoft YaHei",sans-serif;
+  --serif:ui-serif,"New York","Songti SC","STSong","Noto Serif CJK SC",Georgia,serif;
+  --mono:ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,monospace;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.6 var(--sans);-webkit-font-smoothing:antialiased}
+[hidden]{display:none!important}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+button{font:inherit;color:inherit;cursor:pointer}
+a{color:var(--accent)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+/* 顶栏 */
+.bar{position:sticky;top:0;z-index:30;background:rgba(247,247,245,.84);backdrop-filter:saturate(180%) blur(14px);border-bottom:1px solid var(--line)}
+.bar-inner{max-width:var(--max);margin:0 auto;padding:0 var(--pad);height:56px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.brand{display:flex;align-items:center;gap:9px;font:600 17px/1 var(--serif);letter-spacing:-.01em}
+.brand svg{width:22px;height:22px;color:var(--accent)}
+.brand small{padding-left:10px;border-left:1px solid var(--line-strong);font:500 12px/1 var(--sans);color:var(--muted);letter-spacing:0}
+.bar-right{display:flex;align-items:center;gap:14px;font-size:12px;color:var(--sub)}
+.spec{font:11px/1 var(--mono);letter-spacing:.06em;color:var(--muted)}
+.status{display:inline-flex;align-items:center;gap:7px}
+.status i{width:6px;height:6px;border-radius:50%;background:var(--muted)}
+.status[data-mode=live] i{background:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+.status[data-mode=off] i{background:#B4543F}
+
+/* 页面骨架 */
+.page{max-width:var(--max);margin:0 auto;padding:0 var(--pad)}
+.hero{padding:34px 0 22px}
+.eyebrow{margin:0;font:600 11px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.hero h1{margin:10px 0 8px;font:600 clamp(28px,3.2vw,40px)/1.15 var(--serif);letter-spacing:-.02em}
+.hero p.lede{margin:0;max-width:44em;color:var(--sub)}
+.banner{margin:0 0 18px;padding:12px 14px;border:1px solid var(--err-line);border-radius:10px;background:var(--err-bg);color:var(--err);font-size:13px;line-height:1.55;white-space:pre-wrap;overflow-wrap:anywhere}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.9fr);gap:24px;align-items:start}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
+.output{position:sticky;top:76px}
+
+/* 表单区块 */
+.block{padding:22px var(--pad-x)}
+.block + .block{border-top:1px solid var(--line-2)}
+.block-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:14px}
+.block-head h2{margin:0;display:flex;align-items:baseline;gap:10px;font:600 17px/1.3 var(--serif);letter-spacing:-.01em}
+.idx{font:500 11px/1 var(--mono);letter-spacing:.06em;color:var(--muted)}
+.hint{font-size:12px;color:var(--muted)}
+.hint[data-tone=warn]{color:var(--warn)}
+
+.field{display:grid;gap:6px;min-width:0}
+.field + .field,.field + .row,.row + .field,.row + .row{margin-top:14px}
+.field label,.field .label{font-size:12.5px;font-weight:600;color:var(--ink-2)}
+.field :is(input:not([type=radio]),select,textarea){width:100%;min-width:0;height:38px;padding:0 11px;border:1px solid var(--line-strong);border-radius:8px;background:var(--surface);color:var(--ink);font:14px/1.4 var(--sans);transition:border-color .15s,box-shadow .15s}
+.field textarea{height:auto;min-height:92px;padding:10px 12px;resize:vertical;font-size:15px;line-height:1.55}
+.field input.mono{font:12.5px/1.4 var(--mono)}
+.field select{-webkit-appearance:none;appearance:none;padding-right:32px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12' fill='none'%3E%3Cpath d='M3 4.5 6 7.5 9 4.5' stroke='%235C6470' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 11px center}
+.field :is(input:not([type=radio]),select,textarea):hover:not(:focus){border-color:#C6CBD3}
+.field :is(input:not([type=radio]),select,textarea):focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+.field .note{margin:0;font-size:12px;line-height:1.55;color:var(--muted)}
+input[type=number]{-moz-appearance:textfield}
+input[type=number]::-webkit-outer-spin-button,input[type=number]::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+
+.row{display:grid;gap:14px}
+.row.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.row.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.row > .field{margin:0}
+.row.spaced{margin-top:16px}
+
+/* 分段选择、步进器、按钮 */
+.seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;height:38px;padding:3px;gap:3px;border:1px solid var(--line-strong);border-radius:8px;background:var(--surface-2)}
+.seg label{position:relative;display:grid;place-items:center}
+.seg input{position:absolute;inset:0;margin:0;opacity:0;cursor:pointer}
+.seg span{display:grid;place-items:center;width:100%;height:100%;border-radius:6px;font-size:13px;color:var(--sub);transition:background .15s,color .15s,box-shadow .15s}
+.seg input:checked + span{background:var(--surface);color:var(--ink);font-weight:600;box-shadow:0 1px 2px rgba(20,22,26,.14)}
+.seg input:focus-visible + span{outline:2px solid var(--accent);outline-offset:1px}
+
+.inline{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}
+.stepper{display:grid;grid-template-columns:36px minmax(0,1fr) 36px;width:148px;height:38px;border:1px solid var(--line-strong);border-radius:8px;background:var(--surface);transition:border-color .15s,box-shadow .15s}
+.stepper:focus-within{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+.stepper button{border:0;background:transparent;color:var(--sub);font-size:16px;line-height:1}
+.stepper button:hover{background:var(--surface-2);color:var(--ink)}
+.stepper input{height:100%;padding:0;border:0;border-inline:1px solid var(--line);border-radius:0;text-align:center}
+.stepper input:focus{box-shadow:none!important;border-color:var(--line)!important}
+
+.ghost{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:38px;padding:0 13px;border:1px solid var(--line-strong);border-radius:8px;background:var(--surface);color:var(--ink-2);font-size:12.5px;font-weight:500;text-decoration:none;white-space:nowrap;transition:background .15s,border-color .15s,color .15s}
+.ghost:hover{background:var(--surface-2);border-color:#C6CBD3;color:var(--ink)}
+.ghost.mini{height:24px;padding:0 9px;border-radius:6px;font-size:11.5px}
+.chips{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:12px}
+.chips-label{margin-right:2px;font-size:12px;color:var(--muted)}
+.chip{height:26px;padding:0 11px;border:1px solid var(--line);border-radius:999px;background:var(--surface-2);color:var(--ink-2);font-size:12px;transition:background .15s,border-color .15s,color .15s}
+.chip:hover{background:var(--accent-soft);border-color:var(--accent-line);color:var(--accent)}
+
+details.adv{margin-top:18px;padding-top:14px;border-top:1px dashed var(--line)}
+details.adv summary{list-style:none;display:inline-flex;align-items:center;gap:9px;cursor:pointer;font-size:12.5px;font-weight:600;color:var(--ink-2)}
+details.adv summary::-webkit-details-marker{display:none}
+details.adv summary::before{content:"";width:6px;height:6px;border-right:1.5px solid var(--muted);border-bottom:1.5px solid var(--muted);transform:rotate(-45deg);transition:transform .2s}
+details.adv[open] summary::before{transform:rotate(45deg)}
+.adv-body{margin-top:14px;padding:16px;border:1px solid var(--line);border-radius:10px;background:var(--surface-2)}
+
+.actions{position:sticky;bottom:0;z-index:5;display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:14px var(--pad-x);border-top:1px solid var(--line);border-radius:0 0 var(--radius) var(--radius);background:rgba(255,255,255,.92);backdrop-filter:blur(10px)}
+.primary{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:40px;padding:0 18px;border:1px solid var(--accent);border-radius:9px;background:var(--accent);color:#fff;font-size:14px;font-weight:600;box-shadow:0 1px 2px rgba(31,111,92,.3);transition:background .15s,transform .08s}
+.primary:hover{background:var(--accent-hover)}
+.primary:active{transform:translateY(1px)}
+.primary:disabled{opacity:.55;cursor:not-allowed}
+.primary kbd{font:500 11px/1 var(--mono);padding:4px 6px;border-radius:5px;background:rgba(255,255,255,.18);color:rgba(255,255,255,.92)}
+.spin{width:14px;height:14px;border-radius:50%;border:2px solid rgba(255,255,255,.35);border-top-color:#fff;animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* 预览 */
+.output-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px var(--pad-x) 14px}
+.output-head h2{margin:0;font:600 17px/1.3 var(--serif);letter-spacing:-.01em}
+.pill{display:inline-flex;align-items:center;height:24px;padding:0 10px;border:1px solid var(--line);border-radius:999px;background:var(--surface-2);color:var(--sub);font-size:12px}
+.pill[data-tone=busy]{background:var(--warn-bg);border-color:var(--warn-line);color:var(--warn)}
+.pill[data-tone=done]{background:var(--accent-soft);border-color:var(--accent-line);color:var(--accent)}
+.pill[data-tone=error]{background:var(--err-bg);border-color:var(--err-line);color:var(--err)}
+.stage{position:relative;margin:0 var(--pad-x);aspect-ratio:1;display:grid;place-items:center;padding:clamp(16px,3vw,28px);border:1px solid var(--line);border-radius:12px;background:var(--surface-2);overflow:hidden}
+.stage.has-image{background:var(--surface)}
+.stage img{width:min(100%,384px);height:auto;aspect-ratio:1;border-radius:8px;box-shadow:0 1px 2px rgba(20,22,26,.08),0 14px 30px -16px rgba(20,22,26,.4);opacity:0;transition:opacity .35s ease}
+.stage img.ready{opacity:1}
+.progress{position:absolute;inset:0 0 auto 0;height:2px;overflow:hidden;opacity:0}
+.stage.busy .progress{opacity:1}
+.progress::after{content:"";position:absolute;inset:0;width:35%;background:var(--accent);transform:translateX(-100%);animation:slide 1.4s ease-in-out infinite}
+@keyframes slide{to{transform:translateX(300%)}}
+.idle{display:grid;justify-items:center;gap:6px;max-width:250px;text-align:center;color:var(--sub)}
+.idle svg{width:46px;height:46px;color:var(--muted)}
+.stage.busy .idle svg{animation:breathe 1.5s ease-in-out infinite alternate}
+@keyframes breathe{to{opacity:.35}}
+.idle-title{margin:6px 0 0;font:600 17px/1.4 var(--serif);color:var(--ink)}
+.idle-hint{margin:0;font-size:12.5px}
+
+.result{display:grid;gap:12px;padding:14px var(--pad-x) 20px}
+.status-text{margin:0;font-size:13px;color:var(--sub);overflow-wrap:anywhere}
+.strip{display:flex;gap:8px;overflow-x:auto;padding:2px}
+.strip:empty{display:none}
+.tile{flex:0 0 auto;width:56px;height:56px;padding:0;border:1px solid var(--line);border-radius:8px;background:var(--surface);overflow:hidden;transition:border-color .15s,box-shadow .15s}
+.tile img{display:block;width:100%;height:100%;object-fit:cover}
+.tile.active{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent-soft)}
+.detail{display:grid;gap:12px}
+.meta{display:flex;flex-wrap:wrap;font:12px/1.6 var(--mono);color:var(--sub)}
+.meta span + span::before{content:"·";margin:0 10px;color:var(--line-strong)}
+.res-actions{display:flex;flex-wrap:wrap;gap:8px}
+.paths{display:grid;gap:6px}
+.path-row{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:10px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--surface-2)}
+.path-row b{font:600 11px/1 var(--sans);color:var(--muted);white-space:nowrap}
+.path-row code{font:11.5px/1.5 var(--mono);color:var(--sub);overflow-wrap:anywhere}
+
+.foot{margin:28px 0 22px;padding-top:16px;border-top:1px solid var(--line);display:flex;align-items:flex-start;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:12px;color:var(--muted)}
+.tips summary{cursor:pointer;color:var(--sub)}
+.tips p{max-width:46em;margin:8px 0 0;line-height:1.6}
+
+@media (max-width:960px){
+  .layout{grid-template-columns:minmax(0,1fr)}
+  .output{position:static}
+}
+@media (max-width:520px){
+  .row.two,.row.three{grid-template-columns:minmax(0,1fr)}
+  .spec,.brand small{display:none}
+  .hero{padding:26px 0 18px}
+  .actions{position:static}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
+</style>
+</head>
+<body>
+<header class="bar">
+  <div class="bar-inner">
+    <div class="brand">
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="6" stroke="currentColor" stroke-width="1.5"/><circle cx="12" cy="12" r="4.2" stroke="currentColor" stroke-width="1.5"/><circle cx="16.7" cy="7.3" r="1.15" fill="currentColor"/></svg>
+      <span>MiniGen</span>
+      <small>头像工作台</small>
+    </div>
+    <div class="bar-right">
+      <span class="spec">256 × 256 · PNG</span>
+      <span class="status" id="connection" data-mode="wait" role="status"><i></i><span id="connection-text">正在连接本机</span></span>
+    </div>
+  </div>
+</header>
+
+<main class="page">
+  <section class="hero">
+    <p class="eyebrow">Local Studio</p>
+    <h1>动漫头像生成</h1>
+    <p class="lede">输入英文标签，选择本机检查点，生成的 PNG 直接保存到你的电脑。</p>
+  </section>
+
+  <p class="banner" id="message" role="alert" hidden></p>
+
+  <div class="layout">
+    <form class="panel" id="generator">
+      <section class="block">
+        <div class="block-head">
+          <h2><span class="idx">01</span>提示词</h2>
+          <span class="hint" id="prompt-count"></span>
+        </div>
+        <div class="field">
+          <label class="sr" for="prompt">提示词</label>
+          <textarea id="prompt" name="prompt" rows="3" placeholder="one girl, portrait, blue eyes, black hair, smile" aria-describedby="prompt-note" spellcheck="false"></textarea>
+          <p class="note" id="prompt-note">模型用英文标签训练，用逗号分隔发色、眼色、表情和视角。最多 75 个 CLIP 内容词元，留空则生成无条件头像。</p>
+        </div>
+        <div class="chips" role="group" aria-label="示例提示词">
+          <span class="chips-label">试试</span>
+          <button class="chip" type="button" data-prompt="one girl, portrait, black hair, blue eyes, blush">黑发蓝眼</button>
+          <button class="chip" type="button" data-prompt="one girl, solo, portrait, short hair, green eyes, smile">短发微笑</button>
+          <button class="chip" type="button" data-prompt="one boy, solo, portrait, brown hair, brown eyes">棕发少年</button>
+        </div>
+      </section>
+
+      <section class="block">
+        <div class="block-head">
+          <h2><span class="idx">02</span>模型与保存</h2>
+          <span class="hint" id="model-hint"></span>
+        </div>
+        <div class="field">
+          <label for="model-list">已发现的检查点</label>
+          <select id="model-list"><option value="">手动输入路径</option></select>
+        </div>
+        <div class="field">
+          <label for="checkpoint">模型权重路径</label>
+          <input class="mono" id="checkpoint" name="checkpoint" required spellcheck="false" placeholder="/…/step_030000.pt">
+        </div>
+        <div class="field">
+          <label for="output_dir">输出目录</label>
+          <input class="mono" id="output_dir" name="output_dir" required spellcheck="false" placeholder="/…/Pictures/MiniGen">
+          <p class="note">每次生成都会在此目录下新建独立子目录，保存 PNG 与 generation.json。</p>
+        </div>
+      </section>
+
+      <section class="block">
+        <div class="block-head">
+          <h2><span class="idx">03</span>采样设置</h2>
+          <span class="hint" id="compute-hint"></span>
+        </div>
+        <div class="row three">
+          <div class="field">
+            <span class="label" id="sampler-label">采样器</span>
+            <div class="seg" role="radiogroup" aria-labelledby="sampler-label">
+              <label><input type="radio" name="sampler" value="euler" checked><span>Euler</span></label>
+              <label><input type="radio" name="sampler" value="heun"><span>Heun</span></label>
+            </div>
+          </div>
+          <div class="field">
+            <label for="steps">步数</label>
+            <input type="number" id="steps" name="steps" value="40" min="1" max="200" step="1" required>
+          </div>
+          <div class="field">
+            <label for="cfg">引导强度 CFG</label>
+            <input type="number" id="cfg" name="cfg" value="3" min="0" max="30" step="any" required>
+          </div>
+        </div>
+        <div class="chips" role="group" aria-label="等计算量组合">
+          <span class="chips-label">等计算量</span>
+          <button class="chip" type="button" data-sampler="euler" data-steps="40">Euler 40</button>
+          <button class="chip" type="button" data-sampler="heun" data-steps="20">Heun 20</button>
+        </div>
+        <div class="row two spaced">
+          <div class="field">
+            <label for="seed">起始种子</label>
+            <div class="inline">
+              <input type="number" id="seed" name="seed" value="5001" min="0" max="4294967295" step="1" required>
+              <button class="ghost" id="random-seed" type="button">随机</button>
+            </div>
+          </div>
+          <div class="field">
+            <label for="count">生成张数</label>
+            <div class="stepper">
+              <button type="button" id="count-minus" aria-label="减少张数">−</button>
+              <input type="number" id="count" name="count" value="1" min="1" max="16" step="1" required>
+              <button type="button" id="count-plus" aria-label="增加张数">+</button>
+            </div>
+          </div>
+        </div>
+        <details class="adv">
+          <summary>高级设置与组件路径</summary>
+          <div class="adv-body">
+            <div class="row two">
+              <div class="field">
+                <label for="weights">选用权重</label>
+                <select id="weights" name="weights"><option value="ema">EMA 滑动平均</option><option value="online">在线训练权重</option></select>
+              </div>
+              <div class="field">
+                <label for="device">推理设备</label>
+                <select id="device" name="device"><option value="auto">自动选择</option></select>
+              </div>
+            </div>
+            <div class="field">
+              <label for="noise_scale">初始噪声倍率</label>
+              <input type="number" id="noise_scale" name="noise_scale" value="1" min="0" max="4" step="any" required>
+              <p class="note">建议保留 1。Flow 采样没有语言模型的温度参数。</p>
+            </div>
+            <div class="field">
+              <label for="clip_dir">CLIP 文本组件目录</label>
+              <input class="mono" id="clip_dir" name="clip_dir" required spellcheck="false" placeholder="本地 CLIP 目录">
+            </div>
+            <div class="field">
+              <label for="vae_dir">VAE 图像组件目录</label>
+              <input class="mono" id="vae_dir" name="vae_dir" required spellcheck="false" placeholder="本地 VAE 目录">
+            </div>
+          </div>
+        </details>
+      </section>
+
+      <footer class="actions">
+        <button class="primary" id="generate" type="submit" disabled>
+          <span class="spin" aria-hidden="true" hidden></span>
+          <span id="button-text">生成头像</span>
+          <kbd>⌘↵</kbd>
+        </button>
+        <span class="hint" id="form-note">等待读取本机配置</span>
+      </footer>
+    </form>
+
+    <section class="panel output" id="output" aria-labelledby="preview-title">
+      <div class="output-head">
+        <h2 id="preview-title">预览</h2>
+        <span class="pill" id="state" role="status">等待生成</span>
+      </div>
+      <div class="stage" id="stage">
+        <span class="progress" aria-hidden="true"></span>
+        <div class="idle" id="placeholder">
+          <svg viewBox="0 0 48 48" fill="none" aria-hidden="true"><rect x="6" y="6" width="36" height="36" rx="10" stroke="currentColor" stroke-width="1.3" stroke-dasharray="3 4"/><circle cx="24" cy="24" r="7" stroke="currentColor" stroke-width="1.3"/><path d="M24 12v4m0 16v4M12 24h4m16 0h4" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
+          <p class="idle-title" id="stage-title">等待第一张头像</p>
+          <p class="idle-hint" id="stage-hint">提交提示词后，生成结果会显示在这里。</p>
+        </div>
+        <img id="preview" alt="本次生成的动漫头像" hidden>
+      </div>
+      <div class="result">
+        <p class="status-text" id="status-text" aria-live="polite">生成结果保存在你的电脑上。</p>
+        <div class="strip" id="thumbnails" role="group" aria-label="选择预览图片"></div>
+        <div class="detail" id="image-info" hidden>
+          <div class="meta" id="meta"></div>
+          <div class="res-actions">
+            <a class="ghost mini" id="original" target="_blank" rel="noopener">打开原图 ↗</a>
+            <a class="ghost mini" id="download" download>下载 PNG</a>
+            <button class="ghost mini" id="reuse-seed" type="button">复用此种子</button>
+          </div>
+          <div class="paths">
+            <div class="path-row"><b>图像</b><code id="image-path"></code><button class="ghost mini" type="button" data-copy="image-path">复制</button></div>
+            <div class="path-row"><b>记录</b><code id="receipt-path"></code><button class="ghost mini" type="button" data-copy="receipt-path">复制</button></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <footer class="foot">
+    <details class="tips">
+      <summary>怎样做可重复的对照？</summary>
+      <p>保持权重、提示词、设备和种子相同，每次只调整一个采样设置。CFG 为 0 时忽略标签，1 时使用原始条件预测。可以先试 Euler 40 步、CFG 3，再比较等计算量的 Heun 20 步。</p>
+    </details>
+    <span>MiniGen · 仅监听本机 127.0.0.1</span>
+  </footer>
+</main>
+
+<script>
+'use strict';
+const $ = (id) => document.getElementById(id);
+const FIELDS = ['prompt', 'checkpoint', 'output_dir', 'clip_dir', 'vae_dir', 'sampler', 'steps', 'cfg', 'seed', 'noise_scale', 'count', 'device', 'weights'];
+const NUMERIC = new Set(['steps', 'cfg', 'seed', 'noise_scale', 'count']);
+const DEVICE_NAMES = {auto: '自动选择', cpu: 'CPU', mps: 'Apple GPU · MPS', cuda: 'NVIDIA GPU · CUDA'};
+
+let batch = null;
+let active = 0;
+let ready = false;
+let busy = false;
+let clock = 0;
+
+const currentSampler = () => document.querySelector('input[name="sampler"]:checked').value;
+const setSampler = (value) => {
+  for (const radio of document.querySelectorAll('input[name="sampler"]')) radio.checked = radio.value === value;
+};
+
+function notify(message) {
+  $('message').textContent = message;
+  $('message').hidden = !message;
+}
+
+function badge(text, tone) {
+  $('state').textContent = text;
+  $('state').dataset.tone = tone;
+}
+
+function setBusy(pending) {
+  busy = pending;
+  $('generate').disabled = pending || !ready;
+  $('generate').querySelector('.spin').hidden = !pending;
+  $('button-text').textContent = pending ? '正在生成' : '生成头像';
+  $('stage').classList.toggle('busy', pending);
+}
+
+function setConnection(text, mode) {
+  $('connection-text').textContent = text;
+  $('connection').dataset.mode = mode;
+}
+
+function syncModel() {
+  const path = $('checkpoint').value.trim();
+  const known = [...$('model-list').options].some((option) => option.value === path);
+  $('model-list').value = known ? path : '';
+}
+
+function setComputeHint() {
+  if (!ready || busy) return;
+  const steps = $('steps').valueAsNumber;
+  const perStep = currentSampler() === 'heun' ? 2 : 1;
+  $('compute-hint').textContent = Number.isSafeInteger(steps) && steps > 0
+    ? `每张图 ${steps * perStep} 次速度估计`
+    : '请填写有效的采样步数';
+}
+
+function setPromptCount() {
+  const text = $('prompt').value.trim();
+  const words = text ? text.split(/[\s,]+/).filter(Boolean).length : 0;
+  const hint = $('prompt-count');
+  hint.textContent = words > 60 ? `${words} 个词 · 可能超出 75 词元` : words ? `${words} 个词` : '未填写';
+  hint.dataset.tone = words > 60 ? 'warn' : '';
+}
+
+function readSettings() {
+  const data = {};
+  for (const key of FIELDS) {
+    if (key === 'sampler') data[key] = currentSampler();
+    else data[key] = NUMERIC.has(key) ? $(key).valueAsNumber : $(key).value.trim();
+  }
+  return data;
+}
+
+async function loadDefaults() {
+  try {
+    const response = await fetch('/api/defaults', {cache: 'no-store'});
+    if (!response.ok) throw new Error(`HTTP ${response.status}`);
+    const defaults = await response.json();
+    for (const key of defaults.devices ?? []) {
+      if (![...$('device').options].some((option) => option.value === key)) {
+        $('device').add(new Option(DEVICE_NAMES[key] ?? key, key));
+      }
+    }
+    for (const model of defaults.models ?? []) $('model-list').add(new Option(model.label, model.path));
+    for (const key of FIELDS) {
+      if (key !== 'sampler' && defaults[key] != null) $(key).value = defaults[key];
+    }
+    setSampler(defaults.sampler === 'heun' ? 'heun' : 'euler');
+    const found = (defaults.models ?? []).length;
+    $('model-hint').textContent = found ? `${found} 个可用` : '未发现本机归档，请手动填写';
+    syncModel();
+    ready = true;
+    setBusy(false);
+    setConnection('本机服务在线', 'live');
+    setComputeHint();
+    setPromptCount();
+    $('form-note').textContent = '已就绪 · 首次生成需要加载本地权重';
+  } catch (error) {
+    setConnection('本机服务未连接', 'off');
+    notify('无法读取本机配置。请用启动器打开页面，或确认终端中的 MiniGen 服务仍在运行后刷新。');
+    $('form-note').textContent = '等待本机服务';
+  }
+}
+
+function renderImage(index) {
+  const image = batch?.images[index];
+  if (!image) return;
+  active = index;
+  const preview = $('preview');
+  preview.classList.remove('ready');
+  preview.onload = () => preview.classList.add('ready');
+  preview.src = image.url;
+  preview.alt = `本次生成的第 ${index + 1} 张头像，种子 ${image.seed}`;
+  if (preview.complete) preview.classList.add('ready');
+  preview.hidden = false;
+  $('placeholder').hidden = true;
+  $('stage').classList.add('has-image');
+  $('image-info').hidden = false;
+  $('original').href = image.url;
+  $('download').href = image.url;
+  $('download').download = image.path.split(/[\\/]/).pop();
+  $('image-path').textContent = image.path;
+  $('receipt-path').textContent = batch.receipt ?? '';
+  const request = batch.request;
+  const labels = [
+    `第 ${index + 1} / ${batch.images.length} 张`,
+    `种子 ${image.seed}`,
+    `${request.sampler.toUpperCase()} ${request.steps}`,
+    `CFG ${request.cfg}`,
+  ];
+  $('meta').replaceChildren(...labels.map((text) => {
+    const span = document.createElement('span');
+    span.textContent = text;
+    return span;
+  }));
+  [...$('thumbnails').children].forEach((tile, position) => {
+    tile.classList.toggle('active', position === index);
+    tile.setAttribute('aria-pressed', String(position === index));
+  });
+}
+
+function buildThumbnails() {
+  $('thumbnails').replaceChildren();
+  if (batch.images.length <= 1) return;
+  for (const [index, image] of batch.images.entries()) {
+    const tile = document.createElement('button');
+    const thumb = document.createElement('img');
+    tile.type = 'button';
+    tile.className = 'tile';
+    tile.setAttribute('aria-label', `查看第 ${index + 1} 张，种子 ${image.seed}`);
+    thumb.src = image.url;
+    thumb.alt = '';
+    tile.append(thumb);
+    tile.addEventListener('click', () => renderImage(index));
+    $('thumbnails').append(tile);
+  }
+}
+
+async function copyText(text, button) {
+  if (!text) return;
+  const label = button.textContent;
+  try {
+    await navigator.clipboard.writeText(text);
+  } catch {
+    const area = document.createElement('textarea');
+    area.value = text;
+    area.style.cssText = 'position:fixed;opacity:0';
+    document.body.append(area);
+    area.select();
+    document.execCommand('copy');
+    area.remove();
+  }
+  button.textContent = '已复制';
+  setTimeout(() => { button.textContent = label; }, 1400);
+}
+
+function stepCount(delta) {
+  const current = $('count').valueAsNumber || 1;
+  $('count').value = Math.min(16, Math.max(1, Math.round(current) + delta));
+}
+
+$('generator').addEventListener('invalid', (event) => {
+  const detail = event.target.closest('details');
+  if (detail) detail.open = true;
+}, true);
+
+$('generator').addEventListener('submit', async (event) => {
+  event.preventDefault();
+  if (!ready || busy) return;
+  const request = readSettings();
+  const started = performance.now();
+  setBusy(true);
+  notify('');
+  badge('生成中', 'busy');
+  $('form-note').textContent = '完成后自动保存到输出目录';
+  if (!batch) {
+    $('stage-title').textContent = '正在生成头像';
+    $('stage-hint').textContent = '首次调用需要加载本地权重。';
+  }
+  const tick = () => {
+    const seconds = Math.floor((performance.now() - started) / 1000);
+    $('status-text').textContent = `已用时 ${seconds} 秒。`
+      + (batch ? '当前仍显示上一次结果。' : '正在等待本机返回图像。');
+  };
+  tick();
+  clock = setInterval(tick, 1000);
+  try {
+    const response = await fetch('/api/generate', {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify(request),
+    });
+    const data = await response.json();
+    if (!response.ok || data.error) throw new Error(data.error || `HTTP ${response.status}`);
+    if (!Array.isArray(data.images) || !data.images.length) throw new Error('服务没有返回图像路径。');
+    batch = {...data, request};
+    buildThumbnails();
+    renderImage(0);
+    badge('已保存', 'done');
+    const device = data.device ? (DEVICE_NAMES[data.device] ?? data.device) : '';
+    const seconds = Number.isFinite(data.seconds) ? `${data.seconds.toFixed(1)} 秒` : '';
+    $('status-text').textContent = [`已保存 ${data.images.length} 张 PNG`, device, seconds]
+      .filter(Boolean)
+      .join(' · ');
+    $('form-note').textContent = '已就绪 · 再次生成会新建独立目录';
+    if (matchMedia('(max-width: 960px)').matches) {
+      const smooth = matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth';
+      $('output').scrollIntoView({block: 'start', behavior: smooth});
+    }
+  } catch (error) {
+    badge('生成失败', 'error');
+    notify('本次生成未完成。' + (error.message || '请检查本机服务。'));
+    $('status-text').textContent = batch ? '保留上一次生成的预览。' : '请检查页面上方的错误信息，调整后重试。';
+    if (!batch) {
+      $('stage-title').textContent = '这次没有生成头像';
+      $('stage-hint').textContent = '修改设置后可以再次生成。';
+    }
+  } finally {
+    clearInterval(clock);
+    setBusy(false);
+    setComputeHint();
+  }
+});
+
+$('model-list').addEventListener('change', () => {
+  if ($('model-list').value) $('checkpoint').value = $('model-list').value;
+  else $('checkpoint').focus();
+});
+$('checkpoint').addEventListener('input', syncModel);
+$('random-seed').addEventListener('click', () => {
+  $('seed').value = crypto.getRandomValues(new Uint32Array(1))[0];
+});
+$('reuse-seed').addEventListener('click', () => {
+  if (!batch) return;
+  $('seed').value = batch.images[active].seed;
+  $('seed').focus();
+});
+$('count-minus').addEventListener('click', () => stepCount(-1));
+$('count-plus').addEventListener('click', () => stepCount(1));
+for (const chip of document.querySelectorAll('[data-prompt]')) {
+  chip.addEventListener('click', () => {
+    $('prompt').value = chip.dataset.prompt;
+    setPromptCount();
+    $('prompt').focus();
+  });
+}
+for (const chip of document.querySelectorAll('[data-sampler]')) {
+  chip.addEventListener('click', () => {
+    setSampler(chip.dataset.sampler);
+    $('steps').value = chip.dataset.steps;
+    setComputeHint();
+  });
+}
+for (const button of document.querySelectorAll('[data-copy]')) {
+  button.addEventListener('click', () => copyText($(button.dataset.copy).textContent, button));
+}
+$('prompt').addEventListener('input', setPromptCount);
+$('steps').addEventListener('input', setComputeHint);
+for (const radio of document.querySelectorAll('input[name="sampler"]')) {
+  radio.addEventListener('change', setComputeHint);
+}
+document.addEventListener('keydown', (event) => {
+  if ((event.metaKey || event.ctrlKey) && event.key === 'Enter') {
+    event.preventDefault();
+    $('generator').requestSubmit();
+  }
+});
+
+setPromptCount();
+loadDefaults();
+</script>
+</body>
+</html>

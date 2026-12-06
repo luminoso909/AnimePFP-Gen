@@ -37,6 +37,7 @@ secrets*.json
 /artifacts/*
 !/artifacts/README.md
 /reports/raw/
+/reports/build/
 
 # Model weights, generated arrays, and bulk data
 *.pt

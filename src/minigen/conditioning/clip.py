@@ -52,12 +52,14 @@ class CLIPCondition:
 def _verified_directory(
     root: Path,
     lock_path: Path,
+    local_dir: Path | None = None,
 ) -> tuple[Path, JsonDict]:
     """验证锁的来源和本地文件完整性，再允许组件加载文件。
 
     Args:
         root: 解析权重目录相对路径的项目根目录。
         lock_path: 固定 CLIP 来源、修订号和文件摘要的 JSON 路径。
+        local_dir: 在 root 内指定已搬迁的组件目录，省略时采用锁中的相对路径。
 
     Raises:
         OSError: 锁或组件文件缺失、不可读。
@@ -77,7 +79,7 @@ def _verified_directory(
     if not isinstance(files, dict) or files.keys() != _CLIP_FILES:
         raise ValueError("CLIP lock does not list the expected tokenizer and weights files")
 
-    directory = (root / relative).resolve()
+    directory = (root / (local_dir if local_dir is not None else relative)).resolve()
     if directory == root.resolve() or not directory.is_relative_to(root.resolve()):
         raise ValueError("CLIP model directory must be inside the project root")
     unexpected = {item.name for item in directory.iterdir() if not item.name.startswith(".")}
@@ -188,6 +190,7 @@ class FrozenCLIPText:
         *,
         root: Path,
         device: torch.device | str = "cpu",
+        local_dir: Path | None = None,
     ) -> "FrozenCLIPText":
         """严格加载本地 Safetensors 文本塔与 tokenizer，无网络回退。
 
@@ -195,6 +198,7 @@ class FrozenCLIPText:
             lock_path: 声明固定文本塔与词表文件身份的 JSON 路径。
             root: 模型目录相对于此路径解析。
             device: FP32 编码使用的设备。
+            local_dir: root 内实际保存权重和词表的目录，省略时沿用锁中的位置。
 
         Raises:
             ImportError: 未安装 conditioning 可选依赖。
@@ -207,7 +211,7 @@ class FrozenCLIPText:
         """
         from transformers import CLIPTextModel, CLIPTokenizer
 
-        directory, identity = _verified_directory(root, lock_path)
+        directory, identity = _verified_directory(root, lock_path, local_dir)
         model, loading = CLIPTextModel.from_pretrained(
             directory,
             local_files_only=True,
