@@ -5,4 +5,4 @@ from pathlib import Path
 
 # 先解析教学模块，教学入口也可调用仓库中的共用工程组件。
 __path__.append(str(Path(__file__).resolve().parents[4] / "src" / "minigen"))
-__version__ = version("minigen")
+__version__ = version("AnimePFP-Gen")

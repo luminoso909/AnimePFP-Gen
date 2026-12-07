@@ -152,7 +152,7 @@ class AvatarServer(ThreadingHTTPServer):
         del args["output_dir"]
         pictures, meta = self.engine.generate(**args)
         stamp = datetime.now().strftime("%Y%m%d-%H%M%S")
-        folder = form.output_dir / f"minigen-{stamp}-{uuid4().hex[:12]}"
+        folder = form.output_dir / f"AnimePFP-Gen-{stamp}-{uuid4().hex[:12]}"
         folder.mkdir()
         images = []
         for i, (picture, seed) in enumerate(zip(pictures, meta["seeds"], strict=True), 1):
@@ -335,7 +335,7 @@ def main(
     副作用:
         运行本机 HTTP 服务，可选择打开系统默认浏览器。
     """
-    parser = argparse.ArgumentParser(prog="minigen studio", description=__doc__)
+    parser = argparse.ArgumentParser(prog="animepfp-gen studio", description=__doc__)
     parser.add_argument("--port", type=int, default=7860, help="本地端口，0 自动选择空闲端口")
     parser.add_argument("--open", action="store_true", help="启动后打开默认浏览器")
     args = parser.parse_args(argv)
@@ -348,7 +348,7 @@ def main(
         return 2
     with server:
         url = f"http://127.0.0.1:{server.server_port}/"
-        print(f"MiniGen 头像工作台  {url}\n保持终端开启，按 Ctrl+C 停止。", flush=True)
+        print(f"AnimePFP-Gen 头像工作台  {url}\n保持终端开启，按 Ctrl+C 停止。", flush=True)
         if args.open:
             webbrowser.open(url)
         try:

@@ -79,7 +79,7 @@ def read_scope(
     """核对本轮题库、生成设置和配对评测的成功门槛。
 
     Args:
-        root: 本次消融所用的 MiniGen 根目录。
+        root: 本次消融所用的 AnimePFP-Gen 根目录。
 
     Raises:
         ValueError: 范围中的题库、步数、设置或门槛与定稿不符。

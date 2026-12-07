@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# 沿用已跑通 ArtBench 的 AutoDL 镜像 PyTorch 和持久盘上的 MiniGen 依赖。
+# 沿用已跑通 ArtBench 的 AutoDL 镜像 PyTorch 和持久盘上的 AnimePFP-Gen 依赖。
 set -euo pipefail
 cd "$(dirname "${BASH_SOURCE[0]}")/.."
 export PYTHONPATH="$PWD/src"

@@ -159,7 +159,7 @@ packages = tomllib.loads(Path("uv.lock").read_text())["package"]
 constraints = {}
 for package in packages:
     name = package["name"]
-    if name != "minigen":
+    if package.get("source", {}).get("editable") != ".":
         constraints.setdefault(name, set()).add(package["version"])
 Path("artifacts/cloud/autodl/cpu-constraints.txt").write_text("".join(
     f"{name}=={next(iter(versions))}\n"

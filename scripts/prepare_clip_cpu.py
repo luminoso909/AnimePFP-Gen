@@ -1,4 +1,4 @@
-"""在内存受限的 CPU 主机复现已锁定的 MiniGen CLIP 文本塔。"""
+"""在内存受限的 CPU 主机复现已锁定的 AnimePFP-Gen CLIP 文本塔。"""
 
 import hashlib
 import json

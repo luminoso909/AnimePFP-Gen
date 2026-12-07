@@ -48,7 +48,7 @@ def fetch(
     """
     path.parent.mkdir(parents=True, exist_ok=True)
     temporary = path.with_suffix(path.suffix + ".partial")
-    request = urllib.request.Request(url, headers={"User-Agent": "MiniGen-study/0.1"})
+    request = urllib.request.Request(url, headers={"User-Agent": "AnimePFP-Gen-study/0.1"})
     with urllib.request.urlopen(request, timeout=120) as response, temporary.open("wb") as output:
         while chunk := response.read(1024 * 1024):
             output.write(chunk)

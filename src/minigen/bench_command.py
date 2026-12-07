@@ -1,4 +1,4 @@
-"""MiniGen-Bench 独立命令，保留原 evaluate 的配对 Flow MSE 语义。"""
+"""AnimePFP-Gen-Bench 独立命令，保留原 evaluate 的配对 Flow MSE 语义。"""
 
 import argparse
 import json
@@ -62,7 +62,7 @@ def main(
     副作用:
         根据显式命令生成评测产物，并打印 JSON 回执；本入口不训练。
     """
-    parser = argparse.ArgumentParser(prog="minigen bench", description=__doc__)
+    parser = argparse.ArgumentParser(prog="animepfp-gen bench", description=__doc__)
     sub = parser.add_subparsers(dest="command", required=True)
     prepare = sub.add_parser("prepare", help="建立候选题目及参考集内容锁")
     prepare.add_argument("--root", type=Path, default=Path.cwd())

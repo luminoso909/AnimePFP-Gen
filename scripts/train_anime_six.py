@@ -42,7 +42,7 @@ def read_arm_config(
     """读取指定组的完整训练配置。
 
     Args:
-        root: MiniGen 项目根目录。
+        root: AnimePFP-Gen 项目根目录。
         arm: ARMS 中的一组，配置及输出目录按同一组名组织。
 
     Raises:

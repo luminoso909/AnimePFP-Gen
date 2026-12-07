@@ -561,7 +561,7 @@ def main() -> None:
 
 
 HTML = """<!doctype html><html lang="zh-CN"><meta charset="utf-8">
-<meta name="viewport" content="width=device-width"><title>MiniGen 六组 30k 训练报告</title>
+<meta name="viewport" content="width=device-width"><title>AnimePFP-Gen 六组 30k 训练报告</title>
 <style>
 body{margin:24px auto;padding:0 20px;max-width:1500px;background:#f4f2eb;color:#243544;
 font:15px/1.6 system-ui,sans-serif}h1,h2{line-height:1.3}a{color:#096b7d}
@@ -570,7 +570,7 @@ th,td{padding:7px 10px;border:1px solid #cdd1d2;white-space:nowrap}th{background
 img{max-width:100%;height:auto}.curve{max-width:740px}figure{margin:24px 0;background:#fff;
 padding:10px;border-radius:8px}figcaption{font-weight:600}select{font:inherit;padding:6px}
 pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#fff;padding:16px}
-</style><h1>MiniGen 六组 30k 训练报告</h1>
+</style><h1>AnimePFP-Gen 六组 30k 训练报告</h1>
 <p><a href="comparison.html">锁分后的六模型对照与评分</a> ·
 <a href="review/blind_review.html">匿名评分页面</a> ·
 <a href="training_summary.json">完整训练汇总 JSON</a> ·

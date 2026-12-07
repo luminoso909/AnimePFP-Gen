@@ -1,4 +1,4 @@
-"""从本地 MiniGen 检查点和任意新标签生成头像，无需训练缓存或视觉教师。"""
+"""从本地 AnimePFP-Gen 检查点和任意新标签生成头像，无需训练缓存或视觉教师。"""
 
 import hashlib
 import math
@@ -56,7 +56,7 @@ class AvatarGenerator:
         """按检查点内的真实架构构建模型，仅装入指定的在线或 EMA 权重。
 
         Args:
-            path: 可信 MiniGen 训练检查点的绝对路径。
+            path: 可信 AnimePFP-Gen 训练检查点的绝对路径。
             weights: ema 或 online。
             device: 已验证可用的推理设备名。
 
@@ -84,7 +84,7 @@ class AvatarGenerator:
             or state.get("schema") != CHECKPOINT_SCHEMA
             or state.get("objective") != FLOW_OBJECTIVE
         ):
-            raise ValueError("请选择 MiniGen 的 Flow 训练检查点（step_*.pt）。")
+            raise ValueError("请选择 AnimePFP-Gen 的 Flow 训练检查点（step_*.pt）。")
         spec = state["config"]["model"]
         if (spec.get("in_channels"), spec.get("latent_size"), spec.get("text_dim")) != (4, 32, 512):
             raise ValueError("该页面支持使用 SDXL VAE、CLIP-B/32 的 256×256 头像主干。")
@@ -159,7 +159,7 @@ class AvatarGenerator:
         """编码输入文本，从独立种子的高斯初噪积分，再解码为 256×256 RGB 头像。
 
         Args:
-            checkpoint: 包含架构和训练状态的本地 MiniGen 检查点文件。
+            checkpoint: 包含架构和训练状态的本地 AnimePFP-Gen 检查点文件。
             clip_dir: 锁定版本 CLIP 文本塔和词表所在目录。
             vae_dir: 锁定版本 VAE 的本地目录。
             prompt: 原样传入 CLIP 的文本，最多 75 个内容 token，可为空条件。

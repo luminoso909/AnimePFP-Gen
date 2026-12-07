@@ -1,4 +1,4 @@
-"""用独立动漫缓存驱动 MiniGen 的 B0/B1/B2 前向验收、训练和采样。"""
+"""用独立动漫缓存驱动 AnimePFP-Gen 的 B0/B1/B2 前向验收、训练和采样。"""
 
 import argparse
 import hashlib

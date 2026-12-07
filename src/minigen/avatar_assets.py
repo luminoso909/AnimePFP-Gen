@@ -26,7 +26,7 @@ def _artifact_roots() -> list[Path]:
     Results:
         list[Path]: 待查目录的绝对路径，按优先级去重。显式指定时仅查指定位置。
     """
-    override = os.getenv("MINIGEN_ARCHIVE")
+    override = os.getenv("ANIMEPFP_GEN_ARCHIVE") or os.getenv("MINIGEN_ARCHIVE")
     if override:
         explicit = Path(override).expanduser()
         candidates = [explicit, explicit / "artifacts"]
@@ -35,6 +35,7 @@ def _artifact_roots() -> list[Path]:
         candidates = [
             _REPO / "artifacts",
             Path.cwd() / "artifacts",
+            archives / "AnimePFP-Gen" / "artifacts",
             archives / "aminePFPgen" / "artifacts",
             archives / "aminegen" / "artifacts",
         ]
@@ -78,7 +79,7 @@ def discover_defaults() -> dict[str, object]:
         dict[str, object]: 可直接序列化为 JSON 的表单默认值。
             models: 含 label 和 path 的选项，主基线在前，仅列出现存归档。
             checkpoint、clip_dir、vae_dir: 权重文件及两份冻结组件目录，缺失时留空。
-            output_dir: 默认写到用户图片目录的 MiniGen 子目录，此处不创建。
+            output_dir: 默认写到用户图片目录的 AnimePFP-Gen 子目录，此处不创建。
             prompt、sampler、steps、cfg、seed、noise_scale、count、weights: 采样设置。
             device、devices: 首选设备与可选设备，由当前 PyTorch 进程实际探测。
     """
@@ -104,7 +105,7 @@ def discover_defaults() -> dict[str, object]:
         "checkpoint": models[0]["path"] if models else "",
         "clip_dir": _component_dir(roots, "clip_text"),
         "vae_dir": _component_dir(roots, "sdxl_vae"),
-        "output_dir": str(Path.home() / "Pictures" / "MiniGen"),
+        "output_dir": str(Path.home() / "Pictures" / "AnimePFP-Gen"),
         "prompt": "one girl, portrait, blue eyes, black hair, smile",
         "sampler": "euler",
         "steps": 40,

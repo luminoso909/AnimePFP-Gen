@@ -1,4 +1,4 @@
-"""仅对 MiniGen 主干切换注意力执行方式，不改变冻结组件或权重结构。"""
+"""仅对 AnimePFP-Gen 主干切换注意力执行方式，不改变冻结组件或权重结构。"""
 
 import math
 
@@ -53,7 +53,7 @@ def set_attention_backend(
     """只修改明确声明 attention_backend 的主干模块，不触及参数和 buffer。
 
     Args:
-        model: 已构造的 MiniGen 主干，不能传冻结组件组成的整套 pipeline。
+        model: 已构造的 AnimePFP-Gen 主干，不能传冻结组件组成的整套 pipeline。
         backend: naive 或 sdpa。
 
     Raises:
@@ -69,7 +69,7 @@ def set_attention_backend(
         raise ValueError("Attention backend must be naive or sdpa")
     modules = [module for module in model.modules() if hasattr(module, "attention_backend")]
     if not modules:
-        raise ValueError("Model does not expose MiniGen attention modules")
+        raise ValueError("Model does not expose AnimePFP-Gen attention modules")
     for module in modules:
         module.attention_backend = backend
     return len(modules)

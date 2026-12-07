@@ -1,4 +1,4 @@
-"""MiniGen 项目命令：训练、采样、固定噪声评估与缓存管理。"""
+"""AnimePFP-Gen 项目命令：训练、采样、固定噪声评估与缓存管理。"""
 
 import argparse
 import json
@@ -36,7 +36,7 @@ def main(
         try:
             return bench_main(values[1:])
         except (OSError, ValueError, RuntimeError, KeyError, ImportError, TypeError) as error:
-            print(f"minigen bench: {error}", file=sys.stderr)
+            print(f"animepfp-gen bench: {error}", file=sys.stderr)
             return 2
     if values and values[0] == "cache":
         from minigen.cache_command import main as cache_main
@@ -44,14 +44,14 @@ def main(
         try:
             cache_main(values[1:])
         except (OSError, ValueError, RuntimeError, KeyError) as error:
-            print(f"minigen cache: {error}", file=sys.stderr)
+            print(f"animepfp-gen cache: {error}", file=sys.stderr)
             return 2
         return 0
-    parser = argparse.ArgumentParser(prog="minigen", description="MiniGen 开发与实验工具")
-    parser.add_argument("--version", action="version", version=f"minigen {__version__}")
+    parser = argparse.ArgumentParser(prog="animepfp-gen", description="AnimePFP-Gen 开发与实验工具")
+    parser.add_argument("--version", action="version", version=f"AnimePFP-Gen {__version__}")
     commands = parser.add_subparsers(dest="command", required=True)
     commands.add_parser("studio", help="打开本机头像生成工作台")
-    commands.add_parser("bench", help="MiniGen-Bench 生成、评分、盲审与报告")
+    commands.add_parser("bench", help="AnimePFP-Gen-Bench 生成、评分、盲审与报告")
     doctor = commands.add_parser("doctor", help="检查依赖、设备和张量前向/反向")
     doctor.add_argument("--json", action="store_true", help="输出机器可读 JSON")
     doctor.add_argument("--device", choices=("auto", "cpu", "mps", "cuda"), default="auto")
@@ -100,7 +100,7 @@ def main(
                 "evaluate": evaluate_command,
             }[args.command](args)
         except (OSError, ValueError, RuntimeError, KeyError, ImportError, TypeError) as error:
-            print(f"minigen {args.command}: {error}", file=sys.stderr)
+            print(f"animepfp-gen {args.command}: {error}", file=sys.stderr)
             return 2
         print(json.dumps(report, ensure_ascii=False, indent=2))
         return 0
@@ -111,7 +111,7 @@ def main(
     if args.json:
         print(json.dumps(report, ensure_ascii=False, indent=2))
     else:
-        print(f"Python {report['python']} | MiniGen {__version__}")
+        print(f"Python {report['python']} | AnimePFP-Gen {__version__}")
         for name, result in report["packages"].items():
             print(f"{name}: {result.get('version', result.get('error'))}")
         for name, result in report["devices"].items():

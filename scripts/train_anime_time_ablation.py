@@ -1,4 +1,4 @@
-"""从相同的 B1 10k EMA 初始化时间采样配方，复用 MiniGen 正式训练循环。"""
+"""从相同的 B1 10k EMA 初始化时间采样配方，复用 AnimePFP-Gen 正式训练循环。"""
 
 import argparse
 import json
@@ -35,7 +35,7 @@ def paired_configs(
     """读取两组配置并核对共享训练配方和数据来源。
 
     Args:
-        root: MiniGen 项目根目录。
+        root: AnimePFP-Gen 项目根目录。
 
     Raises:
         OSError: 实验或模型配置文件不可读。
@@ -80,7 +80,7 @@ def load_initial_model(
     """从已验收快照读取 EMA 权重并复制到独立的 B1 参数。
 
     Args:
-        root: MiniGen 项目根目录。
+        root: AnimePFP-Gen 项目根目录。
         config: 消融组的训练与架构配置。
         data_identity: 当前训练和验证缓存的真实身份。
 

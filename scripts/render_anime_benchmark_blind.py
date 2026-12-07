@@ -36,7 +36,7 @@ RECEIPT_FIELDS = (
 )
 HTML = r"""<!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>MiniGen 头像盲评</title>
+<title>AnimePFP-Gen 头像盲评</title>
 <style>
 :root {
   color-scheme:light;
@@ -369,7 +369,7 @@ dialog button {
 }
 </style></head>
 <body>
-<header><div class="shell"><h1>MiniGen 头像盲评</h1><p>按提示词评价头像、虹膜和指定属性，再比较头像偏好。</p></div></header>
+<header><div class="shell"><h1>AnimePFP-Gen 头像盲评</h1><p>按提示词评价头像、虹膜和指定属性，再比较头像偏好。</p></div></header>
 <main>
 <div class="toolbar">
   <label>评审代号<input id="reviewer" autocomplete="off" placeholder="如 reviewer-1"></label>

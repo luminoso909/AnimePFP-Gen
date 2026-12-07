@@ -143,7 +143,7 @@ def generate(
     """用冻结开发标签、同批初噪和相同采样协议逐臂解码。
 
     Args:
-        root: AutoDL 上的 MiniGen 项目根目录。
+        root: AutoDL 上的 AnimePFP-Gen 项目根目录。
         output: 开发评测目录，写入新的 generation 子目录。
         checkpoints: 同时包含 control 和 repa 的训练运行目录。
 

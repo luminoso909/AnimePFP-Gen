@@ -28,7 +28,9 @@ def main() -> None:
         读取本地归档，在输出目录写入 PNG 和逐组校验回执。
     """
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--archive", type=Path, default=Path.home() / "projects/assets/aminegen")
+    parser.add_argument(
+        "--archive", type=Path, default=Path.home() / "projects/assets/AnimePFP-Gen"
+    )
     parser.add_argument("--output", type=Path, default=Path("reports/raw/repa_grid"))
     args = parser.parse_args()
     root = Path(__file__).resolve().parents[1]

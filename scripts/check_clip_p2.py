@@ -247,7 +247,7 @@ def main() -> None:
         读取本地数据和权重，写入 JSON、打印回执，并设置当前脚本进程的 PyTorch 线程数。
     """
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--root", type=Path, default=ROOT, help="MiniGen 项目根目录")
+    parser.add_argument("--root", type=Path, default=ROOT, help="AnimePFP-Gen 项目根目录")
     parser.add_argument("--device", default="cpu", help="FP32 编码设备，默认 CPU")
     parser.add_argument("--output", type=Path, default=Path("artifacts/v2/p2/clip_acceptance.json"))
     args = parser.parse_args()

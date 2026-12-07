@@ -1,4 +1,4 @@
-## **一、MiniGen · DDPM 第一阶段完整学习 Q&A**
+## **一、AnimePFP-Gen · DDPM 第一阶段完整学习 Q&A**
 
 > **范围**：DDPM 基本概率论 → 前向加噪 → 贝叶斯后验 → 变分目标的基本直觉 → Scheduler → 时间条件 U-Net → MNIST 数据 → 训练/验证 → EMA/采样 → 实验复盘 → 个人实现验收。
 >

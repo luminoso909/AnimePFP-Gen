@@ -85,6 +85,118 @@ wheels = [
 ]
 
 [[package]]
+name = "animepfp-gen"
+version = "0.1.0"
+source = { editable = "." }
+dependencies = [
+    { name = "einops" },
+    { name = "jaxtyping" },
+    { name = "matplotlib" },
+    { name = "numpy" },
+    { name = "pillow" },
+    { name = "pyyaml" },
+    { name = "torch" },
+    { name = "torchvision" },
+    { name = "tqdm" },
+]
+
+[package.optional-dependencies]
+artbench = [
+    { name = "pyarrow" },
+    { name = "transformers" },
+]
+conditioning = [
+    { name = "safetensors" },
+    { name = "transformers" },
+]
+evaluation = [
+    { name = "huggingface-hub" },
+    { name = "safetensors" },
+    { name = "torch-fidelity" },
+    { name = "transformers" },
+]
+generation = [
+    { name = "accelerate" },
+    { name = "datasets" },
+    { name = "diffusers" },
+    { name = "huggingface-hub" },
+    { name = "peft" },
+    { name = "safetensors" },
+    { name = "transformers" },
+]
+latent = [
+    { name = "diffusers" },
+    { name = "huggingface-hub" },
+    { name = "opencv-python-headless" },
+    { name = "pypdf" },
+    { name = "safetensors" },
+]
+notebook = [
+    { name = "ipykernel" },
+    { name = "jupyterlab" },
+    { name = "nbclient" },
+    { name = "nbconvert" },
+    { name = "nbformat" },
+]
+svg = [
+    { name = "cairosvg" },
+    { name = "defusedxml" },
+]
+
+[package.dev-dependencies]
+dev = [
+    { name = "pytest" },
+    { name = "ruff" },
+]
+
+[package.metadata]
+requires-dist = [
+    { name = "accelerate", marker = "extra == 'generation'", specifier = ">=1,<2" },
+    { name = "cairosvg", marker = "extra == 'svg'", specifier = ">=2.8,<3" },
+    { name = "datasets", marker = "extra == 'generation'", specifier = ">=3,<5" },
+    { name = "defusedxml", marker = "extra == 'svg'", specifier = ">=0.7,<1" },
+    { name = "diffusers", marker = "extra == 'generation'", specifier = ">=0.33,<1" },
+    { name = "diffusers", marker = "extra == 'latent'", specifier = ">=0.33,<1" },
+    { name = "einops", specifier = ">=0.8.2" },
+    { name = "huggingface-hub", marker = "extra == 'evaluation'", specifier = ">=0.30,<2" },
+    { name = "huggingface-hub", marker = "extra == 'generation'", specifier = ">=0.30,<2" },
+    { name = "huggingface-hub", marker = "extra == 'latent'", specifier = ">=0.30,<2" },
+    { name = "ipykernel", marker = "extra == 'notebook'", specifier = ">=6,<8" },
+    { name = "jaxtyping", specifier = ">=0.3,<0.4" },
+    { name = "jupyterlab", marker = "extra == 'notebook'", specifier = ">=4,<5" },
+    { name = "matplotlib", specifier = ">=3.10,<4" },
+    { name = "nbclient", marker = "extra == 'notebook'", specifier = ">=0.10,<1" },
+    { name = "nbconvert", marker = "extra == 'notebook'", specifier = ">=7,<8" },
+    { name = "nbformat", marker = "extra == 'notebook'", specifier = ">=5,<6" },
+    { name = "numpy", specifier = ">=2,<3" },
+    { name = "opencv-python-headless", marker = "extra == 'latent'", specifier = ">=4.11,<5" },
+    { name = "peft", marker = "extra == 'generation'", specifier = ">=0.15,<1" },
+    { name = "pillow", specifier = ">=11,<13" },
+    { name = "pyarrow", marker = "extra == 'artbench'", specifier = ">=26,<27" },
+    { name = "pypdf", marker = "extra == 'latent'", specifier = ">=5,<7" },
+    { name = "pyyaml", specifier = ">=6,<7" },
+    { name = "safetensors", marker = "extra == 'conditioning'", specifier = ">=0.5,<1" },
+    { name = "safetensors", marker = "extra == 'evaluation'", specifier = ">=0.5,<1" },
+    { name = "safetensors", marker = "extra == 'generation'", specifier = ">=0.5,<1" },
+    { name = "safetensors", marker = "extra == 'latent'", specifier = ">=0.5,<1" },
+    { name = "torch", specifier = ">=2.7,<3" },
+    { name = "torch-fidelity", marker = "extra == 'evaluation'", specifier = ">=0.3,<0.4" },
+    { name = "torchvision", specifier = ">=0.22,<1" },
+    { name = "tqdm", specifier = ">=4.67,<5" },
+    { name = "transformers", marker = "extra == 'artbench'", specifier = ">=4.51,<6" },
+    { name = "transformers", marker = "extra == 'conditioning'", specifier = ">=4.51,<6" },
+    { name = "transformers", marker = "extra == 'evaluation'", specifier = ">=4.51,<6" },
+    { name = "transformers", marker = "extra == 'generation'", specifier = ">=4.51,<6" },
+]
+provides-extras = ["evaluation", "artbench", "svg", "conditioning", "latent", "generation", "notebook"]
+
+[package.metadata.requires-dev]
+dev = [
+    { name = "pytest", specifier = ">=8,<10" },
+    { name = "ruff", specifier = ">=0.12,<1" },
+]
+
+[[package]]
 name = "annotated-doc"
 version = "0.0.5"
 source = { registry = "https://pypi.org/simple" }
@@ -1191,118 +1303,6 @@ source = { registry = "https://pypi.org/simple" }
 sdist = { url = "https://files.pythonhosted.org/packages/d6/54/cfe61301667036ec958cb99bd3efefba235e65cdeb9c84d24a8293ba1d90/mdurl-0.1.2.tar.gz", hash = "sha256:bb413d29f5eea38f31dd4754dd7377d4465116fb207585f97bf925588687c1ba", size = 8729, upload-time = "2022-08-14T12:40:10.846Z" }
 wheels = [
     { url = "https://files.pythonhosted.org/packages/b3/38/89ba8ad64ae25be8de66a6d463314cf1eb366222074cfda9ee839c56a4b4/mdurl-0.1.2-py3-none-any.whl", hash = "sha256:84008a41e51615a49fc9966191ff91509e3c40b939176e643fd50a5c2196b8f8", size = 9979, upload-time = "2022-08-14T12:40:09.779Z" },
-]
-
-[[package]]
-name = "minigen"
-version = "0.1.0"
-source = { editable = "." }
-dependencies = [
-    { name = "einops" },
-    { name = "jaxtyping" },
-    { name = "matplotlib" },
-    { name = "numpy" },
-    { name = "pillow" },
-    { name = "pyyaml" },
-    { name = "torch" },
-    { name = "torchvision" },
-    { name = "tqdm" },
-]
-
-[package.optional-dependencies]
-artbench = [
-    { name = "pyarrow" },
-    { name = "transformers" },
-]
-conditioning = [
-    { name = "safetensors" },
-    { name = "transformers" },
-]
-evaluation = [
-    { name = "huggingface-hub" },
-    { name = "safetensors" },
-    { name = "torch-fidelity" },
-    { name = "transformers" },
-]
-generation = [
-    { name = "accelerate" },
-    { name = "datasets" },
-    { name = "diffusers" },
-    { name = "huggingface-hub" },
-    { name = "peft" },
-    { name = "safetensors" },
-    { name = "transformers" },
-]
-latent = [
-    { name = "diffusers" },
-    { name = "huggingface-hub" },
-    { name = "opencv-python-headless" },
-    { name = "pypdf" },
-    { name = "safetensors" },
-]
-notebook = [
-    { name = "ipykernel" },
-    { name = "jupyterlab" },
-    { name = "nbclient" },
-    { name = "nbconvert" },
-    { name = "nbformat" },
-]
-svg = [
-    { name = "cairosvg" },
-    { name = "defusedxml" },
-]
-
-[package.dev-dependencies]
-dev = [
-    { name = "pytest" },
-    { name = "ruff" },
-]
-
-[package.metadata]
-requires-dist = [
-    { name = "accelerate", marker = "extra == 'generation'", specifier = ">=1,<2" },
-    { name = "cairosvg", marker = "extra == 'svg'", specifier = ">=2.8,<3" },
-    { name = "datasets", marker = "extra == 'generation'", specifier = ">=3,<5" },
-    { name = "defusedxml", marker = "extra == 'svg'", specifier = ">=0.7,<1" },
-    { name = "diffusers", marker = "extra == 'generation'", specifier = ">=0.33,<1" },
-    { name = "diffusers", marker = "extra == 'latent'", specifier = ">=0.33,<1" },
-    { name = "einops", specifier = ">=0.8.2" },
-    { name = "huggingface-hub", marker = "extra == 'evaluation'", specifier = ">=0.30,<2" },
-    { name = "huggingface-hub", marker = "extra == 'generation'", specifier = ">=0.30,<2" },
-    { name = "huggingface-hub", marker = "extra == 'latent'", specifier = ">=0.30,<2" },
-    { name = "ipykernel", marker = "extra == 'notebook'", specifier = ">=6,<8" },
-    { name = "jaxtyping", specifier = ">=0.3,<0.4" },
-    { name = "jupyterlab", marker = "extra == 'notebook'", specifier = ">=4,<5" },
-    { name = "matplotlib", specifier = ">=3.10,<4" },
-    { name = "nbclient", marker = "extra == 'notebook'", specifier = ">=0.10,<1" },
-    { name = "nbconvert", marker = "extra == 'notebook'", specifier = ">=7,<8" },
-    { name = "nbformat", marker = "extra == 'notebook'", specifier = ">=5,<6" },
-    { name = "numpy", specifier = ">=2,<3" },
-    { name = "opencv-python-headless", marker = "extra == 'latent'", specifier = ">=4.11,<5" },
-    { name = "peft", marker = "extra == 'generation'", specifier = ">=0.15,<1" },
-    { name = "pillow", specifier = ">=11,<13" },
-    { name = "pyarrow", marker = "extra == 'artbench'", specifier = ">=26,<27" },
-    { name = "pypdf", marker = "extra == 'latent'", specifier = ">=5,<7" },
-    { name = "pyyaml", specifier = ">=6,<7" },
-    { name = "safetensors", marker = "extra == 'conditioning'", specifier = ">=0.5,<1" },
-    { name = "safetensors", marker = "extra == 'evaluation'", specifier = ">=0.5,<1" },
-    { name = "safetensors", marker = "extra == 'generation'", specifier = ">=0.5,<1" },
-    { name = "safetensors", marker = "extra == 'latent'", specifier = ">=0.5,<1" },
-    { name = "torch", specifier = ">=2.7,<3" },
-    { name = "torch-fidelity", marker = "extra == 'evaluation'", specifier = ">=0.3,<0.4" },
-    { name = "torchvision", specifier = ">=0.22,<1" },
-    { name = "tqdm", specifier = ">=4.67,<5" },
-    { name = "transformers", marker = "extra == 'artbench'", specifier = ">=4.51,<6" },
-    { name = "transformers", marker = "extra == 'conditioning'", specifier = ">=4.51,<6" },
-    { name = "transformers", marker = "extra == 'evaluation'", specifier = ">=4.51,<6" },
-    { name = "transformers", marker = "extra == 'generation'", specifier = ">=4.51,<6" },
-]
-provides-extras = ["evaluation", "artbench", "svg", "conditioning", "latent", "generation", "notebook"]
-
-[package.metadata.requires-dev]
-dev = [
-    { name = "pytest", specifier = ">=8,<10" },
-    { name = "ruff", specifier = ">=0.12,<1" },
 ]
 
 [[package]]

@@ -3,9 +3,9 @@ requires = ["hatchling>=1.27,<2"]
 build-backend = "hatchling.build"
 
 [project]
-name = "minigen"
+name = "AnimePFP-Gen"
 version = "0.1.0"
-description = "A learning-first laboratory for controllable image generation"
+description = "Tag-conditioned anime portrait generation with Latent DiT and Flow Matching"
 readme = "README.md"
 requires-python = ">=3.12,<3.13"
 dependencies = [
@@ -61,6 +61,7 @@ notebook = [
 ]
 
 [project.scripts]
+animepfp-gen = "minigen.cli:main"
 minigen = "minigen.cli:main"
 
 [dependency-groups]

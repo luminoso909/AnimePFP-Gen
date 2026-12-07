@@ -548,7 +548,7 @@ $$
 
 你有没有发现？
 
-这其实就是你在 MiniGen 的 Scheduler 中已经实现过的操作！
+这其实就是你在 AnimePFP-Gen 的 Scheduler 中已经实现过的操作！
 
 ### 一个关键区别
 
@@ -1215,7 +1215,7 @@ $$
 
 这一部分我建议你认真读。
 
-因为它直接联系到了 MiniGen 中的 `posterior_mean`、`posterior_variance` 等变量。
+因为它直接联系到了 AnimePFP-Gen 中的 `posterior_mean`、`posterior_variance` 等变量。
 
 你之前已经会使用公式 (7)，现在我们要理解它为什么成立。
 
@@ -1800,7 +1800,7 @@ $$
 
 # 第四部分：你现在应该掌握到什么程度？
 
-考虑到你已经完成 MiniGen 第一周，我不希望你把时间都花在一些目前用不到的严格证明上。
+考虑到你已经完成 AnimePFP-Gen 第一周，我不希望你把时间都花在一些目前用不到的严格证明上。
 
 我建议这样划分：
 

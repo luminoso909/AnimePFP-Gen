@@ -46,7 +46,7 @@ class FrozenPatchTeacher:
     """离线载入锁定的 CLIP 视觉塔并输出具有空间对应关系的 patch 特征。
 
     Args:
-        root: 已有固定版本资产的 MiniGen 根目录。
+        root: 已有固定版本资产的 AnimePFP-Gen 根目录。
         device: 单个视觉前向设备。
     """
 
@@ -58,7 +58,7 @@ class FrozenPatchTeacher:
         """验证完整资产并初始化 FP32 视觉塔与归一化常数。
 
         Args:
-            root: 已有固定版本资产的 MiniGen 根目录。
+            root: 已有固定版本资产的 AnimePFP-Gen 根目录。
             device: 单个视觉前向设备。
 
         Raises:

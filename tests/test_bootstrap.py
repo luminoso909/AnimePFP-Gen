@@ -87,7 +87,7 @@ def test_cli_help_and_version() -> None:
         运行诊断或 CLI 子进程，可能创建项目本地缓存。
     """
     assert run_cli("--help").returncode == 0
-    assert "minigen 0.1.0" in run_cli("--version").stdout
+    assert "AnimePFP-Gen 0.1.0" in run_cli("--version").stdout
     assert run_cli().returncode == 2
 
 

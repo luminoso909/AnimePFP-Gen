@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh"><meta charset="utf-8"><title>MiniGen 匿名审核</title>
+<!doctype html><html lang="zh"><meta charset="utf-8"><title>AnimePFP-Gen 匿名审核</title>
 <style>body{font:16px system-ui;margin:24px;max-width:1100px}article{border:1px solid #aaa;padding:16px;margin:20px 0}img{width:256px;image-rendering:auto;cursor:zoom-in}img:active{width:768px;max-width:100%}label{display:inline-block;margin:8px}textarea{width:95%;height:60px}.question{display:block}header{position:sticky;top:0;background:white;padding:12px;border-bottom:1px solid #999}</style>
 <header><h1>匿名图像审核</h1><p>图片可能为真实、生成或人为退化材料。不要猜测模型。按住图片可放大。评分 1=很差，5=很好；无法判断请留空或选不可判断。</p><label>审核人 <input id="reviewer"></label><button id="save">导出审核 JSON</button><label>恢复审核 <input id="restore" type="file" accept="application/json"></label><span id="progress"></span></header><main id="items"></main>
 <script>const DATA=__DATA__;const key='minigen-review-'+DATA.package_id;let saved=JSON.parse(localStorage.getItem(key)||'{}');let state=saved.package_id===DATA.package_id?saved:{schema:'minigen.human-answers.v1',package_id:DATA.package_id,reviewer:'',answers:{}};

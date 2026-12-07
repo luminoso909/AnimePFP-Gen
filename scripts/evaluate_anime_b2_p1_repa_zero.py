@@ -51,7 +51,7 @@ def read_scope(
     """核对预登记的题库、评分量表和同架构对照范围。
 
     Args:
-        root: 由操作者指定的 MiniGen 项目根目录。
+        root: 由操作者指定的 AnimePFP-Gen 项目根目录。
 
     Raises:
         OSError/ValueError: 冻结资料不可读或评测口径不符。

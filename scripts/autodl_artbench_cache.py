@@ -36,7 +36,7 @@ def full_source(
     """按冻结清单加载完整训练和验证记录，登记独立 CUDA 编码身份。
 
     Args:
-        root: MiniGen 项目根目录。
+        root: AnimePFP-Gen 项目根目录。
         data: 包含数据、冻结清单和冻结组件路径的配置。
 
     Raises:
@@ -75,7 +75,7 @@ def open_full_cuda_cache(
     """打开已独立回读通过的缓存，并为训练和采样绑定行与缓存身份。
 
     Args:
-        root: MiniGen 项目根目录。
+        root: AnimePFP-Gen 项目根目录。
         data: 包含数据路径、缓存路径和所需划分子集的配置。
         directory: 本轮全量缓存目录。
 
@@ -177,14 +177,14 @@ def prepare(
 
 
 def main() -> int:
-    """派发缓存构建、独立回读和使用同一缓存的 MiniGen 命令。
+    """派发缓存构建、独立回读和使用同一缓存的 AnimePFP-Gen 命令。
 
     Raises:
         SystemExit: 参数无效或委派脚本主动退出。
         OSError/RuntimeError/ValueError: 冻结资产、缓存或运行失败。
 
     Results:
-        int: 缓存操作成功返回零，MiniGen 命令返回原退出码。
+        int: 缓存操作成功返回零，AnimePFP-Gen 命令返回原退出码。
 
     副作用:
         按所选命令创建缓存和回执，或向当前进程注入独立缓存读取器。

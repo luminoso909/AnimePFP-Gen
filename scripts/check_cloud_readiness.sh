@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# 在 MiniGen 根目录逐项验收。每项写独立回执；绝不下载、长训或批准 Benchmark。
+# 在 AnimePFP-Gen 根目录逐项验收。每项写独立回执；绝不下载、长训或批准 Benchmark。
 set -Eeuo pipefail
 
 usage() {
@@ -117,7 +117,7 @@ import minigen
 from minigen.data.manifest import load_manifest
 
 root = Path.cwd()
-assert Path(minigen.__file__).resolve().is_relative_to(root / "src"), "错误的 MiniGen 安装"
+assert Path(minigen.__file__).resolve().is_relative_to(root / "src"), "错误的 AnimePFP-Gen 安装"
 folder = Path(sys.argv[1])
 spec = json.loads(Path("configs/experiments/precloud_preregistration.json").read_text())
 frozen = spec["frozen_inputs"]

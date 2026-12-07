@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#F7F7F5">
-<title>MiniGen · 动漫头像生成</title>
+<title>AnimePFP-Gen · 动漫头像生成</title>
 <style>
 :root{
   --bg:#F7F7F5; --surface:#FFFFFF; --surface-2:#FAFAF8;
@@ -184,7 +184,7 @@ details.adv[open] summary::before{transform:rotate(45deg)}
   <div class="bar-inner">
     <div class="brand">
       <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="6" stroke="currentColor" stroke-width="1.5"/><circle cx="12" cy="12" r="4.2" stroke="currentColor" stroke-width="1.5"/><circle cx="16.7" cy="7.3" r="1.15" fill="currentColor"/></svg>
-      <span>MiniGen</span>
+      <span>AnimePFP-Gen</span>
       <small>头像工作台</small>
     </div>
     <div class="bar-right">
@@ -238,7 +238,7 @@ details.adv[open] summary::before{transform:rotate(45deg)}
         </div>
         <div class="field">
           <label for="output_dir">输出目录</label>
-          <input class="mono" id="output_dir" name="output_dir" required spellcheck="false" placeholder="/…/Pictures/MiniGen">
+          <input class="mono" id="output_dir" name="output_dir" required spellcheck="false" placeholder="/…/Pictures/AnimePFP-Gen">
           <p class="note">每次生成都会在此目录下新建独立子目录，保存 PNG 与 generation.json。</p>
         </div>
       </section>
@@ -365,7 +365,7 @@ details.adv[open] summary::before{transform:rotate(45deg)}
       <summary>怎样做可重复的对照？</summary>
       <p>保持权重、提示词、设备和种子相同，每次只调整一个采样设置。CFG 为 0 时忽略标签，1 时使用原始条件预测。可以先试 Euler 40 步、CFG 3，再比较等计算量的 Heun 20 步。</p>
     </details>
-    <span>MiniGen · 仅监听本机 127.0.0.1</span>
+    <span>AnimePFP-Gen · 仅监听本机 127.0.0.1</span>
   </footer>
 </main>
 
@@ -468,7 +468,7 @@ async function loadDefaults() {
     $('form-note').textContent = '已就绪 · 首次生成需要加载本地权重';
   } catch (error) {
     setConnection('本机服务未连接', 'off');
-    notify('无法读取本机配置。请用启动器打开页面，或确认终端中的 MiniGen 服务仍在运行后刷新。');
+    notify('无法读取本机配置。请用启动器打开页面，或确认终端中的 AnimePFP-Gen 服务仍在运行后刷新。');
     $('form-note').textContent = '等待本机服务';
   }
 }

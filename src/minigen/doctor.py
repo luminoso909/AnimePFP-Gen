@@ -10,7 +10,7 @@ from types import ModuleType
 from minigen._typing import JsonDict
 
 PACKAGES = {
-    "minigen": "minigen",
+    "AnimePFP-Gen": "minigen",
     "torch": "torch",
     "torchvision": "torchvision",
     "numpy": "numpy",

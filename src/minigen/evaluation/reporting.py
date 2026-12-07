@@ -341,7 +341,7 @@ def build_report(
             )
             cards.append(f"<article>{image}<p>{label}</p></article>")
     (output / "gallery.html").write_text(
-        '<!doctype html><meta charset="utf-8"><title>MiniGen complete sample index</title>'
+        '<!doctype html><meta charset="utf-8"><title>AnimePFP-Gen complete sample index</title>'
         "<style>main{display:flex;flex-wrap:wrap}"
         "article{width:280px;margin:10px;overflow-wrap:anywhere}</style>"
         "<h1>All samples, including failures</h1><main>" + "".join(cards) + "</main>"

@@ -1,8 +1,8 @@
-# MiniGen · 轻量动漫头像生成
+# AnimePFP-Gen · 轻量动漫头像生成
 
-MiniGen 根据英文标签生成 **256 × 256 动漫头像**。项目用单张 GPU 从头训练了三种 Latent DiT，在相同标签和初始噪声下，比较模型架构、图像分块和视觉监督对五官、虹膜与眼色的影响。
+AnimePFP-Gen 根据英文标签生成 **256 × 256 动漫头像**。项目用单张 GPU 从头训练了三种 Latent DiT，在相同标签和初始噪声下，比较模型架构、图像分块和视觉监督对五官、虹膜与眼色的影响。
 
-[结题报告](reports/结题报告.md) · [HTML 阅读版](reports/结题报告.html) · [本地生成器](docs/工程/本地头像生成器.md) · [实验记录](reports/证据/实验记录.md) · [学习路线](docs/文档导航.md)
+[GitHub](https://github.com/luminoso909/AnimePFP-Gen) · [结题报告](reports/结题报告.md) · [HTML 阅读版](reports/结题报告.html) · [本地生成器](docs/工程/本地头像生成器.md) · [实验记录](reports/证据/实验记录.md) · [学习路线](docs/文档导航.md)
 
 **分块变细后，两种架构都生成了更多可用头像。** 在此基础上，从训练第一步加入 DINOv2 监督，B2 在独立对照中多生成了 23 张可用头像。鼻口改善最明显，虹膜清晰度和单属性控制仍是主要局限。
 
@@ -16,14 +16,16 @@ MiniGen 根据英文标签生成 **256 × 256 动漫头像**。项目用单张 G
 
 ```bash
 uv sync --locked --extra latent --extra conditioning
-.venv/bin/python -m minigen studio --open
+.venv/bin/animepfp-gen studio --open
 ```
 
-**生成需要三份本地模型文件**，分别是 MiniGen 的 `.pt` 检查点、[CLIP 文本塔与词表](configs/models/clip_text.json)和 [SDXL VAE](configs/models/sdxl_vae.json)。权重需另行准备。页面会尝试识别本机归档，也可以手动填写路径。全程 REPA 的视觉教师只在训练时使用。
+命令行入口为 `animepfp-gen`。已有脚本仍可用 `minigen` 命令和 `import minigen`。
+
+**生成需要三份本地模型文件**，分别是 AnimePFP-Gen 的 `.pt` 检查点、[CLIP 文本塔与词表](configs/models/clip_text.json)和 [SDXL VAE](configs/models/sdxl_vae.json)。权重需另行准备。默认归档目录为 `~/projects/assets/AnimePFP-Gen`，也可用 `ANIMEPFP_GEN_ARCHIVE` 指定归档根目录。页面会尝试识别本机归档，也可以手动填写路径。全程 REPA 的视觉教师只在训练时使用。
 
 1. 输入英文标签，例如 `one girl, portrait, green eyes, blonde hair, blush`。
 2. 选择 **B2 50M patch1 Uniform 30k EMA**，使用 **Euler 40 步、CFG 3、初噪倍率 1**。想比较全程 REPA 时，固定种子并切换检查点。
-3. 选择输出目录，点击「生成头像」。默认写入 `~/Pictures/MiniGen`，每次生成单独保存 PNG 和包含参数、权重身份及种子的 `generation.json`。
+3. 选择输出目录，点击「生成头像」。默认写入 `~/Pictures/AnimePFP-Gen`，每次生成单独保存 PNG 和包含参数、权重身份及种子的 `generation.json`。
 
 ## **二、哪些改动提升了画质**
 

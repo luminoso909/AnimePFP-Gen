@@ -90,7 +90,7 @@ def main() -> None:
         json.dumps(
             {
                 "argv": [sys.executable, "-m", "ipykernel_launcher", "-f", "{connection_file}"],
-                "display_name": "MiniGen local interpreter",
+                "display_name": "AnimePFP-Gen local interpreter",
                 "language": "python",
                 "env": {"PYTHONPATH": kernel_path},
             }
@@ -163,7 +163,7 @@ def main() -> None:
         client.execute()
     finally:
         notebook.metadata.kernelspec = {
-            "display_name": "MiniGen (project Python)",
+            "display_name": "AnimePFP-Gen (project Python)",
             "language": "python",
             "name": "python3",
         }
